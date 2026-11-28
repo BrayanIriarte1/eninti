@@ -82,6 +82,22 @@ th { font: 600 .74rem/1.2 var(--f-body); letter-spacing: .07em; text-transform: 
 
 .caja > *, .caja li, .dialogo > *, .accion > *, .escena > * { min-width: 0; }
 .accion { min-width: 0; overflow-wrap: anywhere; }
+
+/* Diagramas de casos de uso de cada escena */
+.diagrama { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: .6rem; display: grid; gap: .35rem; break-inside: avoid; }
+.diagrama svg { width: 100%; height: auto; display: block; }
+.diagrama figcaption { font-size: .82rem; color: #566573; text-align: center; }
+.inicio-escena { display: grid; gap: 1rem; }
+.diagramas-dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: .8rem; }
+@media print {
+  .accion, .linea, .diagrama, .persona, pre.cmd, tr { break-inside: avoid; }
+  .escena-cab, .cus, h2 { break-after: avoid; }
+  .inicio-escena { break-inside: avoid; }
+  .escena { display: block; }
+  .escena > * + * { margin-top: 1rem; }
+  .dialogo { display: block; }
+  .dialogo > * + * { margin-top: .75rem; }
+}
 @media (max-width: 640px) {
   .linea { grid-template-columns: 1fr; gap: .1rem; }
   .quien { text-align: left; }
@@ -125,12 +141,287 @@ npm run dev</pre></li>
 
 <!-- ============================================================ ESCENA 0 -->
 <section class="escena" aria-labelledby="e0">
+  <div class="inicio-escena">
   <div class="escena-cab"><h2 id="e0">Escena 0 · Presentación</h2><span class="min">0:00 – 1:30</span></div>
   <div class="dialogo">
     <div class="accion"><b>En pantalla</b>La portada de la aplicación en <code>localhost:5174</code>.</div>
     <div class="linea jer"><span class="quien">Jeremy</span><p class="dice">Hola, somos Rachel Díaz, Branyan Espinoza y Jeremy Herrera. Les presentamos la plataforma web que construimos para ENINTI, una empresa de Calama que mantiene plantas solares fotovoltaicas. Hoy controlan las suscripciones y las visitas con planillas y mensajes; nuestra plataforma lo reúne todo en un solo lugar.</p></div>
     <div class="linea bra"><span class="quien">Branyan</span><p class="dice">La aplicación tiene tres partes: el frontend en React, una API en Node con Express y una base de datos PostgreSQL. Cada uno de nosotros va a mostrar un perfil: yo el administrador, Rachel el técnico y Jeremy el cliente.</p></div>
     <div class="accion"><b>En pantalla</b>Abrir <code>docs/diagramas/Diagramas_Casos_de_Uso_ENINTI.pdf</code>.</div>
+    <div class="diagramas-dos"><figure class="diagrama"><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1440 1782" font-family="Calibri, Carlito, 'Segoe UI', Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<defs>
+  <marker id="abierta" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
+    <path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F2328" stroke-width="1.4"/></marker>
+  <marker id="hueca" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="15" markerHeight="15" orient="auto-start-reverse">
+    <path d="M1,1 L15,8 L1,15 Z" fill="#fff" stroke="#1F2328" stroke-width="1.4"/></marker>
+</defs>
+<rect x="250" y="30" width="950" height="1632.0" fill="#fff" stroke="#1F2328" stroke-width="1.6"/>
+<polyline points="840.0,822 725.0,822" fill="none" stroke="#1F2328" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<polyline points="725.0,1158 840.0,1158" fill="none" stroke="#1F2328" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<polyline points="840.0,1600 725.0,1600" fill="none" stroke="#1F2328" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<line x1="162" y1="209.0" x2="395.0" y2="106" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="162" y1="209.0" x2="395.0" y2="190" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="162" y1="209.0" x2="395.0" y2="274" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="162" y1="209.0" x2="395.0" y2="358" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="162" y1="525.0" x2="395.0" y2="464" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="162" y1="525.0" x2="395.0" y2="548" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="162" y1="525.0" x2="395.0" y2="632" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="162" y1="1051.0" x2="395.0" y2="738" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="162" y1="1051.0" x2="395.0" y2="822" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="162" y1="1051.0" x2="395.0" y2="906" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="162" y1="1051.0" x2="395.0" y2="990" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="162" y1="1051.0" x2="395.0" y2="1074" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="162" y1="1051.0" x2="395.0" y2="1158" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="162" y1="1051.0" x2="395.0" y2="1242" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="162" y1="1051.0" x2="395.0" y2="1326" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="162" y1="1051.0" x2="395.0" y2="1410" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="162" y1="1535.0" x2="395.0" y2="1516" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="162" y1="1535.0" x2="395.0" y2="1600" stroke="#1F2328" stroke-width="1.3"/>
+<polyline points="118,1051.0 60,1051.0 60,525.0 118,525.0" fill="none" stroke="#1F2328" stroke-width="1.3" marker-end="url(#hueca)"/>
+<polyline points="118,1535.0 60,1535.0 60,525.0 118,525.0" fill="none" stroke="#1F2328" stroke-width="1.3" marker-end="url(#hueca)"/>
+<polyline points="560,1190.0 560,1198 1170.0,1198 1296,1203" fill="none" stroke="#1F2328" stroke-width="1.3"/>
+<ellipse cx="560" cy="106" rx="165.0" ry="32.0" fill="#FDE8E8" stroke="#B71C1C" stroke-width="1.6"/>
+<ellipse cx="560" cy="190" rx="165.0" ry="32.0" fill="#FDE8E8" stroke="#B71C1C" stroke-width="1.6"/>
+<ellipse cx="560" cy="274" rx="165.0" ry="32.0" fill="#E3F0FA" stroke="#0B5C8A" stroke-width="1.6"/>
+<ellipse cx="560" cy="358" rx="165.0" ry="32.0" fill="#E3F0FA" stroke="#0B5C8A" stroke-width="1.6"/>
+<ellipse cx="560" cy="464" rx="165.0" ry="32.0" fill="#FDE8E8" stroke="#B71C1C" stroke-width="1.6"/>
+<ellipse cx="560" cy="548" rx="165.0" ry="32.0" fill="#E3F0FA" stroke="#0B5C8A" stroke-width="1.6"/>
+<ellipse cx="560" cy="632" rx="165.0" ry="32.0" fill="#E3F0FA" stroke="#0B5C8A" stroke-width="1.6"/>
+<ellipse cx="560" cy="738" rx="165.0" ry="32.0" fill="#FDE8E8" stroke="#B71C1C" stroke-width="1.6"/>
+<ellipse cx="560" cy="822" rx="165.0" ry="32.0" fill="#FDE8E8" stroke="#B71C1C" stroke-width="1.6"/>
+<ellipse cx="560" cy="906" rx="165.0" ry="32.0" fill="#FDE8E8" stroke="#B71C1C" stroke-width="1.6"/>
+<ellipse cx="560" cy="990" rx="165.0" ry="32.0" fill="#FDE8E8" stroke="#B71C1C" stroke-width="1.6"/>
+<ellipse cx="560" cy="1074" rx="165.0" ry="32.0" fill="#FDE8E8" stroke="#B71C1C" stroke-width="1.6"/>
+<ellipse cx="560" cy="1158" rx="165.0" ry="32.0" fill="#FDE8E8" stroke="#B71C1C" stroke-width="1.6"/>
+<ellipse cx="560" cy="1242" rx="165.0" ry="32.0" fill="#E3F0FA" stroke="#0B5C8A" stroke-width="1.6"/>
+<ellipse cx="560" cy="1326" rx="165.0" ry="32.0" fill="#E3F0FA" stroke="#0B5C8A" stroke-width="1.6"/>
+<ellipse cx="560" cy="1410" rx="165.0" ry="32.0" fill="#E3F0FA" stroke="#0B5C8A" stroke-width="1.6"/>
+<ellipse cx="560" cy="1516" rx="165.0" ry="32.0" fill="#FDE8E8" stroke="#B71C1C" stroke-width="1.6"/>
+<ellipse cx="560" cy="1600" rx="165.0" ry="32.0" fill="#FDE8E8" stroke="#B71C1C" stroke-width="1.6"/>
+<ellipse cx="985" cy="822" rx="145.0" ry="32.0" fill="#E3F0FA" stroke="#0B5C8A" stroke-width="1.6"/>
+<ellipse cx="985" cy="1158" rx="145.0" ry="32.0" fill="#EEEEEE" stroke="#616161" stroke-width="1.6"/>
+<ellipse cx="985" cy="1600" rx="145.0" ry="32.0" fill="#FDE8E8" stroke="#B71C1C" stroke-width="1.6"/>
+<circle cx="140" cy="188.0" r="11" fill="#fff" stroke="#1F2328" stroke-width="2" fill="none"/>
+<line x1="140" y1="199.0" x2="140" y2="228.0" stroke="#1F2328" stroke-width="2" fill="none"/>
+<line x1="122" y1="209.0" x2="158" y2="209.0" stroke="#1F2328" stroke-width="2" fill="none"/>
+<polyline points="125,254.0 140,228.0 155,254.0" stroke="#1F2328" stroke-width="2" fill="none"/>
+<circle cx="140" cy="504.0" r="11" fill="#fff" stroke="#1F2328" stroke-width="2" fill="none"/>
+<line x1="140" y1="515.0" x2="140" y2="544.0" stroke="#1F2328" stroke-width="2" fill="none"/>
+<line x1="122" y1="525.0" x2="158" y2="525.0" stroke="#1F2328" stroke-width="2" fill="none"/>
+<polyline points="125,570.0 140,544.0 155,570.0" stroke="#1F2328" stroke-width="2" fill="none"/>
+<circle cx="140" cy="1030.0" r="11" fill="#fff" stroke="#1F2328" stroke-width="2" fill="none"/>
+<line x1="140" y1="1041.0" x2="140" y2="1070.0" stroke="#1F2328" stroke-width="2" fill="none"/>
+<line x1="122" y1="1051.0" x2="158" y2="1051.0" stroke="#1F2328" stroke-width="2" fill="none"/>
+<polyline points="125,1096.0 140,1070.0 155,1096.0" stroke="#1F2328" stroke-width="2" fill="none"/>
+<circle cx="140" cy="1514.0" r="11" fill="#fff" stroke="#1F2328" stroke-width="2" fill="none"/>
+<line x1="140" y1="1525.0" x2="140" y2="1554.0" stroke="#1F2328" stroke-width="2" fill="none"/>
+<line x1="122" y1="1535.0" x2="158" y2="1535.0" stroke="#1F2328" stroke-width="2" fill="none"/>
+<polyline points="125,1580.0 140,1554.0 155,1580.0" stroke="#1F2328" stroke-width="2" fill="none"/>
+<circle cx="1320" cy="1182" r="11" fill="#fff" stroke="#1F2328" stroke-width="2" fill="none"/>
+<line x1="1320" y1="1193" x2="1320" y2="1222" stroke="#1F2328" stroke-width="2" fill="none"/>
+<line x1="1302" y1="1203" x2="1338" y2="1203" stroke="#1F2328" stroke-width="2" fill="none"/>
+<polyline points="1305,1248 1320,1222 1335,1248" stroke="#1F2328" stroke-width="2" fill="none"/>
+<ellipse cx="278" cy="1696.0" rx="16" ry="9" fill="#FDE8E8" stroke="#B71C1C" stroke-width="1.5"/>
+<ellipse cx="278" cy="1720.0" rx="16" ry="9" fill="#E3F0FA" stroke="#0B5C8A" stroke-width="1.5"/>
+<ellipse cx="278" cy="1744.0" rx="16" ry="9" fill="#EEEEEE" stroke="#616161" stroke-width="1.5"/>
+<text x="560" y="100" text-anchor="middle" font-size="14.5" fill="#1F2328">Cotizar planes y servicios</text>
+<text x="560" y="117" text-anchor="middle" font-size="11" font-weight="700" fill="#B71C1C">CU-01 · RNF-07</text>
+<text x="560" y="184" text-anchor="middle" font-size="14.5" fill="#1F2328">Solicitar cuenta y planta</text>
+<text x="560" y="201" text-anchor="middle" font-size="11" font-weight="700" fill="#B71C1C">CU-02 · HU-07</text>
+<text x="560" y="268" text-anchor="middle" font-size="14.5" fill="#1F2328">Contactar a ENINTI</text>
+<text x="560" y="285" text-anchor="middle" font-size="11" font-weight="700" fill="#0B5C8A">CU-35</text>
+<text x="560" y="352" text-anchor="middle" font-size="14.5" fill="#1F2328">Recuperar contraseña</text>
+<text x="560" y="369" text-anchor="middle" font-size="11" font-weight="700" fill="#0B5C8A">CU-27</text>
+<text x="560" y="458" text-anchor="middle" font-size="14.5" fill="#1F2328">Iniciar sesión</text>
+<text x="560" y="475" text-anchor="middle" font-size="11" font-weight="700" fill="#B71C1C">CU-03 · HU-07</text>
+<text x="560" y="542" text-anchor="middle" font-size="14.5" fill="#1F2328">Cambiar contraseña</text>
+<text x="560" y="559" text-anchor="middle" font-size="11" font-weight="700" fill="#0B5C8A">CU-26</text>
+<text x="560" y="626" text-anchor="middle" font-size="14.5" fill="#1F2328">Revisar notificaciones</text>
+<text x="560" y="643" text-anchor="middle" font-size="11" font-weight="700" fill="#0B5C8A">CU-37</text>
+<text x="560" y="732" text-anchor="middle" font-size="14.5" fill="#1F2328">Consultar estado de cuenta</text>
+<text x="560" y="749" text-anchor="middle" font-size="11" font-weight="700" fill="#B71C1C">CU-04 · HU-08</text>
+<text x="560" y="816" text-anchor="middle" font-size="14.5" fill="#1F2328">Consultar mantenciones</text>
+<text x="560" y="833" text-anchor="middle" font-size="11" font-weight="700" fill="#B71C1C">CU-05 · HU-09</text>
+<text x="560" y="900" text-anchor="middle" font-size="14.5" fill="#1F2328">Consultar ficha de planta</text>
+<text x="560" y="917" text-anchor="middle" font-size="11" font-weight="700" fill="#B71C1C">CU-06 · HU-10</text>
+<text x="560" y="984" text-anchor="middle" font-size="14.5" fill="#1F2328">Solicitar mantención</text>
+<text x="560" y="1001" text-anchor="middle" font-size="11" font-weight="700" fill="#B71C1C">CU-07 · HU-11</text>
+<text x="560" y="1068" text-anchor="middle" font-size="14.5" fill="#1F2328">Cancelar suscripción</text>
+<text x="560" y="1085" text-anchor="middle" font-size="11" font-weight="700" fill="#B71C1C">CU-08 · HU-12</text>
+<text x="560" y="1152" text-anchor="middle" font-size="14.5" fill="#1F2328">Inscribir medio de pago</text>
+<text x="560" y="1169" text-anchor="middle" font-size="11" font-weight="700" fill="#B71C1C">CU-09 · HU-13</text>
+<text x="560" y="1236" text-anchor="middle" font-size="14.5" fill="#1F2328">Solicitar suscripción</text>
+<text x="560" y="1253" text-anchor="middle" font-size="11" font-weight="700" fill="#0B5C8A">CU-24</text>
+<text x="560" y="1320" text-anchor="middle" font-size="14.5" fill="#1F2328">Solicitar cambio de datos</text>
+<text x="560" y="1337" text-anchor="middle" font-size="11" font-weight="700" fill="#0B5C8A">CU-25</text>
+<text x="560" y="1404" text-anchor="middle" font-size="14.5" fill="#1F2328">Solicitar nueva planta</text>
+<text x="560" y="1421" text-anchor="middle" font-size="11" font-weight="700" fill="#0B5C8A">CU-36</text>
+<text x="560" y="1510" text-anchor="middle" font-size="14.5" fill="#1F2328">Consultar agenda</text>
+<text x="560" y="1527" text-anchor="middle" font-size="11" font-weight="700" fill="#B71C1C">CU-10 · HU-14</text>
+<text x="560" y="1594" text-anchor="middle" font-size="14.5" fill="#1F2328">Gestionar orden de trabajo</text>
+<text x="560" y="1611" text-anchor="middle" font-size="11" font-weight="700" fill="#B71C1C">CU-11 · HU-16</text>
+<text x="985" y="816" text-anchor="middle" font-size="14.5" fill="#1F2328">Confirmar cierre de orden</text>
+<text x="985" y="833" text-anchor="middle" font-size="11" font-weight="700" fill="#0B5C8A">CU-23</text>
+<text x="782.5" y="815.0" text-anchor="middle" font-size="12" font-style="italic" fill="#1F2328">«extend»</text>
+<text x="985" y="1152" text-anchor="middle" font-size="14.5" fill="#1F2328">Aceptar condiciones</text>
+<text x="985" y="1169" text-anchor="middle" font-size="11" font-weight="700" fill="#616161">RF-19</text>
+<text x="782.5" y="1151.0" text-anchor="middle" font-size="12" font-style="italic" fill="#1F2328">«include»</text>
+<text x="985" y="1586" text-anchor="middle" font-size="14.5" fill="#1F2328">Registrar actividades y</text>
+<text x="985" y="1602" text-anchor="middle" font-size="14.5" fill="#1F2328">enviar al cliente</text>
+<text x="985" y="1619" text-anchor="middle" font-size="11" font-weight="700" fill="#B71C1C">CU-12 · HU-05</text>
+<text x="782.5" y="1593.0" text-anchor="middle" font-size="12" font-style="italic" fill="#1F2328">«extend»</text>
+<text x="264" y="54" font-size="15" font-weight="700" fill="#1F2328">Plataforma ENINTI</text>
+<text x="140" y="274.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2328">Visitante</text>
+<text x="140" y="590.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2328">Usuario</text>
+<text x="140" y="607.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2328">registrado</text>
+<text x="140" y="1116.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2328">Cliente</text>
+<text x="140" y="1600.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2328">Trabajador</text>
+<text x="1320" y="1268" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2328">Pasarela</text>
+<text x="1320" y="1285" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2328">de pago</text>
+<text x="302" y="1700.5" font-size="13" fill="#1F2328">Caso de uso del Informe U2</text>
+<text x="302" y="1724.5" font-size="13" fill="#1F2328">Caso de uso agregado en la implementación (CU-23 a CU-37)</text>
+<text x="302" y="1748.5" font-size="13" fill="#1F2328">Paso incluido / extensión (sin número propio)</text>
+<text x="1200" y="1700.0" text-anchor="end" font-size="12" fill="#616161">Cliente y Trabajador heredan de Usuario registrado (flecha de punta hueca).</text>
+</svg>
+<figcaption>Visitante, Cliente y Trabajador</figcaption></figure>
+<figure class="diagrama"><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1440 1632" font-family="Calibri, Carlito, 'Segoe UI', Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<defs>
+  <marker id="abierta" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
+    <path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F2328" stroke-width="1.4"/></marker>
+  <marker id="hueca" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="15" markerHeight="15" orient="auto-start-reverse">
+    <path d="M1,1 L15,8 L1,15 Z" fill="#fff" stroke="#1F2328" stroke-width="1.4"/></marker>
+</defs>
+<rect x="250" y="30" width="950" height="1482.0" fill="#fff" stroke="#1F2328" stroke-width="1.6"/>
+<polyline points="730.0,190 840.0,190" fill="none" stroke="#1F2328" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<polyline points="985,242.0 985,222.0" fill="none" stroke="#1F2328" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<polyline points="840.0,376 730.0,358" fill="none" stroke="#1F2328" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<polyline points="560,830.0 560,810.0" fill="none" stroke="#1F2328" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<polyline points="840.0,778 730.0,778" fill="none" stroke="#1F2328" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<polyline points="840.0,1030 730.0,1030" fill="none" stroke="#1F2328" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<polyline points="840.0,1114 730.0,1198" fill="none" stroke="#1F2328" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<line x1="162" y1="763.0" x2="390.0" y2="106" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="162" y1="763.0" x2="390.0" y2="190" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="162" y1="763.0" x2="390.0" y2="358" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="162" y1="763.0" x2="390.0" y2="442" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="162" y1="763.0" x2="390.0" y2="526" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="162" y1="763.0" x2="390.0" y2="610" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="162" y1="763.0" x2="390.0" y2="694" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="162" y1="763.0" x2="390.0" y2="778" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="162" y1="763.0" x2="390.0" y2="862" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="162" y1="763.0" x2="390.0" y2="946" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="162" y1="763.0" x2="390.0" y2="1030" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="162" y1="763.0" x2="390.0" y2="1114" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="162" y1="763.0" x2="390.0" y2="1198" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="162" y1="763.0" x2="390.0" y2="1282" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="162" y1="763.0" x2="390.0" y2="1366" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="162" y1="763.0" x2="390.0" y2="1450" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="1296" y1="1059" x2="1130.0" y2="1114" stroke="#1F2328" stroke-width="1.3"/>
+<polyline points="730.0,1198 790.0,1234 1296,1287" fill="none" stroke="#1F2328" stroke-width="1.3"/>
+<ellipse cx="560" cy="106" rx="170.0" ry="32.0" fill="#FDE8E8" stroke="#B71C1C" stroke-width="1.6"/>
+<ellipse cx="560" cy="190" rx="170.0" ry="32.0" fill="#FDE8E8" stroke="#B71C1C" stroke-width="1.6"/>
+<ellipse cx="560" cy="358" rx="170.0" ry="32.0" fill="#FDE8E8" stroke="#B71C1C" stroke-width="1.6"/>
+<ellipse cx="560" cy="442" rx="170.0" ry="32.0" fill="#E3F0FA" stroke="#0B5C8A" stroke-width="1.6"/>
+<ellipse cx="560" cy="526" rx="170.0" ry="32.0" fill="#E3F0FA" stroke="#0B5C8A" stroke-width="1.6"/>
+<ellipse cx="560" cy="610" rx="170.0" ry="32.0" fill="#E3F0FA" stroke="#0B5C8A" stroke-width="1.6"/>
+<ellipse cx="560" cy="694" rx="170.0" ry="32.0" fill="#FDE8E8" stroke="#B71C1C" stroke-width="1.6"/>
+<ellipse cx="560" cy="778" rx="170.0" ry="32.0" fill="#FDE8E8" stroke="#B71C1C" stroke-width="1.6"/>
+<ellipse cx="560" cy="862" rx="170.0" ry="32.0" fill="#FDE8E8" stroke="#B71C1C" stroke-width="1.6"/>
+<ellipse cx="560" cy="946" rx="170.0" ry="32.0" fill="#E3F0FA" stroke="#0B5C8A" stroke-width="1.6"/>
+<ellipse cx="560" cy="1030" rx="170.0" ry="32.0" fill="#FDE8E8" stroke="#B71C1C" stroke-width="1.6"/>
+<ellipse cx="560" cy="1114" rx="170.0" ry="32.0" fill="#FDE8E8" stroke="#B71C1C" stroke-width="1.6"/>
+<ellipse cx="560" cy="1198" rx="170.0" ry="32.0" fill="#FDE8E8" stroke="#B71C1C" stroke-width="1.6"/>
+<ellipse cx="560" cy="1282" rx="170.0" ry="32.0" fill="#FDE8E8" stroke="#B71C1C" stroke-width="1.6"/>
+<ellipse cx="560" cy="1366" rx="170.0" ry="32.0" fill="#E3F0FA" stroke="#0B5C8A" stroke-width="1.6"/>
+<ellipse cx="560" cy="1450" rx="170.0" ry="32.0" fill="#E3F0FA" stroke="#0B5C8A" stroke-width="1.6"/>
+<ellipse cx="985" cy="190" rx="145.0" ry="32.0" fill="#EEEEEE" stroke="#616161" stroke-width="1.6"/>
+<ellipse cx="985" cy="274" rx="145.0" ry="32.0" fill="#EEEEEE" stroke="#616161" stroke-width="1.6"/>
+<ellipse cx="985" cy="376" rx="145.0" ry="32.0" fill="#E3F0FA" stroke="#0B5C8A" stroke-width="1.6"/>
+<ellipse cx="985" cy="778" rx="145.0" ry="32.0" fill="#E3F0FA" stroke="#0B5C8A" stroke-width="1.6"/>
+<ellipse cx="985" cy="1030" rx="145.0" ry="32.0" fill="#FDE8E8" stroke="#B71C1C" stroke-width="1.6"/>
+<ellipse cx="985" cy="1114" rx="145.0" ry="32.0" fill="#E3F0FA" stroke="#0B5C8A" stroke-width="1.6"/>
+<circle cx="140" cy="742.0" r="11" fill="#fff" stroke="#1F2328" stroke-width="2" fill="none"/>
+<line x1="140" y1="753.0" x2="140" y2="782.0" stroke="#1F2328" stroke-width="2" fill="none"/>
+<line x1="122" y1="763.0" x2="158" y2="763.0" stroke="#1F2328" stroke-width="2" fill="none"/>
+<polyline points="125,808.0 140,782.0 155,808.0" stroke="#1F2328" stroke-width="2" fill="none"/>
+<circle cx="1320" cy="1038" r="11" fill="#fff" stroke="#1F2328" stroke-width="2" fill="none"/>
+<line x1="1320" y1="1049" x2="1320" y2="1078" stroke="#1F2328" stroke-width="2" fill="none"/>
+<line x1="1302" y1="1059" x2="1338" y2="1059" stroke="#1F2328" stroke-width="2" fill="none"/>
+<polyline points="1305,1104 1320,1078 1335,1104" stroke="#1F2328" stroke-width="2" fill="none"/>
+<circle cx="1320" cy="1266" r="11" fill="#fff" stroke="#1F2328" stroke-width="2" fill="none"/>
+<line x1="1320" y1="1277" x2="1320" y2="1306" stroke="#1F2328" stroke-width="2" fill="none"/>
+<line x1="1302" y1="1287" x2="1338" y2="1287" stroke="#1F2328" stroke-width="2" fill="none"/>
+<polyline points="1305,1332 1320,1306 1335,1332" stroke="#1F2328" stroke-width="2" fill="none"/>
+<ellipse cx="278" cy="1546.0" rx="16" ry="9" fill="#FDE8E8" stroke="#B71C1C" stroke-width="1.5"/>
+<ellipse cx="278" cy="1570.0" rx="16" ry="9" fill="#E3F0FA" stroke="#0B5C8A" stroke-width="1.5"/>
+<ellipse cx="278" cy="1594.0" rx="16" ry="9" fill="#EEEEEE" stroke="#616161" stroke-width="1.5"/>
+<text x="560" y="100" text-anchor="middle" font-size="14.5" fill="#1F2328">Iniciar sesión</text>
+<text x="560" y="117" text-anchor="middle" font-size="11" font-weight="700" fill="#B71C1C">CU-03 · HU-07</text>
+<text x="560" y="184" text-anchor="middle" font-size="14.5" fill="#1F2328">Gestionar solicitudes de cuenta</text>
+<text x="560" y="201" text-anchor="middle" font-size="11" font-weight="700" fill="#B71C1C">CU-13 · HU-07</text>
+<text x="560" y="352" text-anchor="middle" font-size="14.5" fill="#1F2328">Gestionar clientes y plantas</text>
+<text x="560" y="369" text-anchor="middle" font-size="11" font-weight="700" fill="#B71C1C">CU-14 · HU-03</text>
+<text x="560" y="436" text-anchor="middle" font-size="14.5" fill="#1F2328">Atender solicitudes de suscripción</text>
+<text x="560" y="453" text-anchor="middle" font-size="11" font-weight="700" fill="#0B5C8A">CU-28</text>
+<text x="560" y="520" text-anchor="middle" font-size="14.5" fill="#1F2328">Atender cambios de datos</text>
+<text x="560" y="537" text-anchor="middle" font-size="11" font-weight="700" fill="#0B5C8A">CU-29</text>
+<text x="560" y="604" text-anchor="middle" font-size="14.5" fill="#1F2328">Atender solicitudes de nueva planta</text>
+<text x="560" y="621" text-anchor="middle" font-size="11" font-weight="700" fill="#0B5C8A">CU-36</text>
+<text x="560" y="688" text-anchor="middle" font-size="14.5" fill="#1F2328">Gestionar trabajadores</text>
+<text x="560" y="705" text-anchor="middle" font-size="11" font-weight="700" fill="#B71C1C">CU-15 · HU-15</text>
+<text x="560" y="772" text-anchor="middle" font-size="14.5" fill="#1F2328">Programar y asignar mantención</text>
+<text x="560" y="789" text-anchor="middle" font-size="11" font-weight="700" fill="#B71C1C">CU-16 · HU-04, HU-17</text>
+<text x="560" y="856" text-anchor="middle" font-size="14.5" fill="#1F2328">Atender solicitudes de mantención</text>
+<text x="560" y="873" text-anchor="middle" font-size="11" font-weight="700" fill="#B71C1C">CU-17 · HU-11</text>
+<text x="560" y="932" text-anchor="middle" font-size="14.5" fill="#1F2328">Cerrar orden sin confirmación</text>
+<text x="560" y="948" text-anchor="middle" font-size="14.5" fill="#1F2328">del cliente</text>
+<text x="560" y="965" text-anchor="middle" font-size="11" font-weight="700" fill="#0B5C8A">CU-31</text>
+<text x="560" y="1024" text-anchor="middle" font-size="14.5" fill="#1F2328">Consultar impagos</text>
+<text x="560" y="1041" text-anchor="middle" font-size="11" font-weight="700" fill="#B71C1C">CU-18 · HU-01</text>
+<text x="560" y="1108" text-anchor="middle" font-size="14.5" fill="#1F2328">Listado mensual de pagos</text>
+<text x="560" y="1125" text-anchor="middle" font-size="11" font-weight="700" fill="#B71C1C">CU-19 · HU-06</text>
+<text x="560" y="1192" text-anchor="middle" font-size="14.5" fill="#1F2328">Generar cuotas y procesar cargos</text>
+<text x="560" y="1209" text-anchor="middle" font-size="11" font-weight="700" fill="#B71C1C">CU-20 · HU-13</text>
+<text x="560" y="1276" text-anchor="middle" font-size="14.5" fill="#1F2328">Administrar catálogo</text>
+<text x="560" y="1293" text-anchor="middle" font-size="11" font-weight="700" fill="#B71C1C">CU-21 · RNF-07</text>
+<text x="560" y="1360" text-anchor="middle" font-size="14.5" fill="#1F2328">Revisar avisos por correo</text>
+<text x="560" y="1377" text-anchor="middle" font-size="11" font-weight="700" fill="#0B5C8A">CU-33</text>
+<text x="560" y="1444" text-anchor="middle" font-size="14.5" fill="#1F2328">Revisar notificaciones</text>
+<text x="560" y="1461" text-anchor="middle" font-size="11" font-weight="700" fill="#0B5C8A">CU-37</text>
+<text x="985" y="184" text-anchor="middle" font-size="14.5" fill="#1F2328">Crear cliente y cuenta web</text>
+<text x="985" y="201" text-anchor="middle" font-size="11" font-weight="700" fill="#616161">HU-07</text>
+<text x="785.0" y="183.0" text-anchor="middle" font-size="12" font-style="italic" fill="#1F2328">«include»</text>
+<text x="985" y="260" text-anchor="middle" font-size="14.5" fill="#1F2328">Registrar planta y</text>
+<text x="985" y="276" text-anchor="middle" font-size="14.5" fill="#1F2328">ficha técnica</text>
+<text x="985" y="293" text-anchor="middle" font-size="11" font-weight="700" fill="#616161">HU-03</text>
+<text x="1033" y="236.0" text-anchor="middle" font-size="12" font-style="italic" fill="#1F2328">«extend»</text>
+<text x="985" y="362" text-anchor="middle" font-size="14.5" fill="#1F2328">Cancelar suscripción</text>
+<text x="985" y="378" text-anchor="middle" font-size="14.5" fill="#1F2328">por administración</text>
+<text x="985" y="395" text-anchor="middle" font-size="11" font-weight="700" fill="#0B5C8A">CU-32</text>
+<text x="785.0" y="360.0" text-anchor="middle" font-size="12" font-style="italic" fill="#1F2328">«extend»</text>
+<text x="606" y="824.0" text-anchor="middle" font-size="12" font-style="italic" fill="#1F2328">«extend»</text>
+<text x="985" y="772" text-anchor="middle" font-size="14.5" fill="#1F2328">Cancelar mantención</text>
+<text x="985" y="789" text-anchor="middle" font-size="11" font-weight="700" fill="#0B5C8A">CU-30</text>
+<text x="785.0" y="771.0" text-anchor="middle" font-size="12" font-style="italic" fill="#1F2328">«extend»</text>
+<text x="985" y="1024" text-anchor="middle" font-size="14.5" fill="#1F2328">Registrar pago manual</text>
+<text x="985" y="1041" text-anchor="middle" font-size="11" font-weight="700" fill="#B71C1C">CU-22 · HU-02</text>
+<text x="785.0" y="1023.0" text-anchor="middle" font-size="12" font-style="italic" fill="#1F2328">«extend»</text>
+<text x="985" y="1108" text-anchor="middle" font-size="14.5" fill="#1F2328">Cobro automático diario</text>
+<text x="985" y="1125" text-anchor="middle" font-size="11" font-weight="700" fill="#0B5C8A">CU-34</text>
+<text x="837.0" y="1170.0" text-anchor="middle" font-size="12" font-style="italic" fill="#1F2328">«include»</text>
+<text x="264" y="54" font-size="15" font-weight="700" fill="#1F2328">Plataforma ENINTI · Administración</text>
+<text x="140" y="828.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2328">Administrador</text>
+<text x="1320" y="1124" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2328">Reloj del</text>
+<text x="1320" y="1141" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2328">sistema</text>
+<text x="1320" y="1352" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2328">Pasarela</text>
+<text x="1320" y="1369" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2328">de pago</text>
+<text x="302" y="1550.5" font-size="13" fill="#1F2328">Caso de uso del Informe U2</text>
+<text x="302" y="1574.5" font-size="13" fill="#1F2328">Caso de uso agregado en la implementación (CU-23 a CU-37)</text>
+<text x="302" y="1598.5" font-size="13" fill="#1F2328">Paso incluido / extensión (sin número propio)</text>
+</svg>
+<figcaption>Administrador</figcaption></figure>
+</div>
     <div class="linea rac"><span class="quien">Rachel</span><p class="dice">Estos son nuestros diagramas de casos de uso. En rojo están los del informe y en azul los que agregamos al implementar, como la confirmación de la orden por el cliente o la campana de notificaciones. Cada caso de uso tiene un número, y ese mismo número aparece en los comentarios del código, así que pueden seguir cada uno desde la pantalla hasta la base de datos.</p></div>
   </div>
 </section>
@@ -139,6 +430,32 @@ npm run dev</pre></li>
 <section class="escena" aria-labelledby="e1">
   <div class="escena-cab"><h2 id="e1">Escena 1 · Jeremy, visitante: cotiza y pide su cuenta</h2><span class="min">1:30 – 3:30</span></div>
   <div class="cus"><span class="cu">CU-01 Cotizar</span><span class="cu">CU-02 Solicitar cuenta</span></div>
+  <figure class="diagrama"><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1120 266" font-family="Calibri, Carlito, 'Segoe UI', Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<defs>
+  <marker id="abierta" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
+    <path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F2328" stroke-width="1.4"/></marker>
+  <marker id="hueca" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="15" markerHeight="15" orient="auto-start-reverse">
+    <path d="M1,1 L15,8 L1,15 Z" fill="#fff" stroke="#1F2328" stroke-width="1.4"/></marker>
+</defs>
+<rect x="200" y="20" width="840" height="222.0" fill="#fff" stroke="#1F2328" stroke-width="1.6"/>
+<line x1="127" y1="123.0" x2="280.0" y2="96" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="127" y1="123.0" x2="280.0" y2="180" stroke="#1F2328" stroke-width="1.3"/>
+<ellipse cx="440" cy="96" rx="160.0" ry="32.0" fill="#FDE8E8" stroke="#B71C1C" stroke-width="1.6"/>
+<ellipse cx="440" cy="180" rx="160.0" ry="32.0" fill="#FDE8E8" stroke="#B71C1C" stroke-width="1.6"/>
+<circle cx="105" cy="102.0" r="11" fill="#fff" stroke="#1F2328" stroke-width="2" fill="none"/>
+<line x1="105" y1="113.0" x2="105" y2="142.0" stroke="#1F2328" stroke-width="2" fill="none"/>
+<line x1="87" y1="123.0" x2="123" y2="123.0" stroke="#1F2328" stroke-width="2" fill="none"/>
+<polyline points="90,168.0 105,142.0 120,168.0" stroke="#1F2328" stroke-width="2" fill="none"/>
+<text x="440" y="90" text-anchor="middle" font-size="14.5" fill="#1F2328">Cotizar planes y servicios</text>
+<text x="440" y="107" text-anchor="middle" font-size="11" font-weight="700" fill="#B71C1C">CU-01 · RNF-07</text>
+<text x="440" y="174" text-anchor="middle" font-size="14.5" fill="#1F2328">Solicitar cuenta y planta</text>
+<text x="440" y="191" text-anchor="middle" font-size="11" font-weight="700" fill="#B71C1C">CU-02 · HU-07</text>
+<text x="214" y="44" font-size="15" font-weight="700" fill="#1F2328">Plataforma ENINTI · Escena 1</text>
+<text x="105" y="188.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2328">Visitante</text>
+</svg>
+<figcaption>Diagrama de casos de uso · Escena 1 · el Visitante cotiza y solicita su cuenta</figcaption></figure>
+  </div>
   <div class="dialogo">
     <div class="accion"><b>En pantalla</b>Menú <strong>Planes y servicios</strong> (cotizador).</div>
     <div class="linea jer"><span class="quien">Jeremy</span><p class="dice">Parto como visitante, sin cuenta. En el cotizador veo el plan de mantención y los servicios con sus precios. Estos precios no están escritos en el código: vienen de una tabla, así que el administrador los cambia sin programar. Ese es el caso de uso CU-01.</p></div>
@@ -151,8 +468,54 @@ npm run dev</pre></li>
 
 <!-- ============================================================ ESCENA 2 -->
 <section class="escena" aria-labelledby="e2">
+  <div class="inicio-escena">
   <div class="escena-cab"><h2 id="e2">Escena 2 · Branyan, administrador: crea la cuenta, la planta y la suscripción</h2><span class="min">3:30 – 6:30</span></div>
   <div class="cus"><span class="cu">CU-03 Iniciar sesión</span><span class="cu nuevo">CU-37 Notificaciones</span><span class="cu">CU-13 Solicitudes de cuenta</span><span class="cu">CU-14 Clientes y plantas</span></div>
+  <figure class="diagrama"><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1120 434" font-family="Calibri, Carlito, 'Segoe UI', Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<defs>
+  <marker id="abierta" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
+    <path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F2328" stroke-width="1.4"/></marker>
+  <marker id="hueca" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="15" markerHeight="15" orient="auto-start-reverse">
+    <path d="M1,1 L15,8 L1,15 Z" fill="#fff" stroke="#1F2328" stroke-width="1.4"/></marker>
+</defs>
+<rect x="200" y="20" width="840" height="390.0" fill="#fff" stroke="#1F2328" stroke-width="1.6"/>
+<polyline points="600.0,264 725.0,264" fill="none" stroke="#1F2328" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<polyline points="860,316.0 860,296.0" fill="none" stroke="#1F2328" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<line x1="127" y1="207.0" x2="280.0" y2="96" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="127" y1="207.0" x2="280.0" y2="180" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="127" y1="207.0" x2="280.0" y2="264" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="127" y1="207.0" x2="280.0" y2="348" stroke="#1F2328" stroke-width="1.3"/>
+<ellipse cx="440" cy="96" rx="160.0" ry="32.0" fill="#FDE8E8" stroke="#B71C1C" stroke-width="1.6"/>
+<ellipse cx="440" cy="180" rx="160.0" ry="32.0" fill="#E3F0FA" stroke="#0B5C8A" stroke-width="1.6"/>
+<ellipse cx="440" cy="264" rx="160.0" ry="32.0" fill="#FDE8E8" stroke="#B71C1C" stroke-width="1.6"/>
+<ellipse cx="440" cy="348" rx="160.0" ry="32.0" fill="#FDE8E8" stroke="#B71C1C" stroke-width="1.6"/>
+<ellipse cx="860" cy="264" rx="135.0" ry="32.0" fill="#EEEEEE" stroke="#616161" stroke-width="1.6"/>
+<ellipse cx="860" cy="348" rx="135.0" ry="32.0" fill="#EEEEEE" stroke="#616161" stroke-width="1.6"/>
+<circle cx="105" cy="186.0" r="11" fill="#fff" stroke="#1F2328" stroke-width="2" fill="none"/>
+<line x1="105" y1="197.0" x2="105" y2="226.0" stroke="#1F2328" stroke-width="2" fill="none"/>
+<line x1="87" y1="207.0" x2="123" y2="207.0" stroke="#1F2328" stroke-width="2" fill="none"/>
+<polyline points="90,252.0 105,226.0 120,252.0" stroke="#1F2328" stroke-width="2" fill="none"/>
+<text x="440" y="90" text-anchor="middle" font-size="14.5" fill="#1F2328">Iniciar sesión</text>
+<text x="440" y="107" text-anchor="middle" font-size="11" font-weight="700" fill="#B71C1C">CU-03 · HU-07</text>
+<text x="440" y="174" text-anchor="middle" font-size="14.5" fill="#1F2328">Revisar notificaciones</text>
+<text x="440" y="191" text-anchor="middle" font-size="11" font-weight="700" fill="#0B5C8A">CU-37</text>
+<text x="440" y="258" text-anchor="middle" font-size="14.5" fill="#1F2328">Gestionar solicitudes de cuenta</text>
+<text x="440" y="275" text-anchor="middle" font-size="11" font-weight="700" fill="#B71C1C">CU-13 · HU-07</text>
+<text x="440" y="342" text-anchor="middle" font-size="14.5" fill="#1F2328">Gestionar clientes y plantas</text>
+<text x="440" y="359" text-anchor="middle" font-size="11" font-weight="700" fill="#B71C1C">CU-14 · HU-03</text>
+<text x="860" y="258" text-anchor="middle" font-size="14.5" fill="#1F2328">Crear cliente y cuenta web</text>
+<text x="860" y="275" text-anchor="middle" font-size="11" font-weight="700" fill="#616161">HU-07</text>
+<text x="662.5" y="257.0" text-anchor="middle" font-size="12" font-style="italic" fill="#1F2328">«include»</text>
+<text x="860" y="334" text-anchor="middle" font-size="14.5" fill="#1F2328">Registrar planta y</text>
+<text x="860" y="350" text-anchor="middle" font-size="14.5" fill="#1F2328">ficha técnica</text>
+<text x="860" y="367" text-anchor="middle" font-size="11" font-weight="700" fill="#616161">HU-03</text>
+<text x="908" y="310.0" text-anchor="middle" font-size="12" font-style="italic" fill="#1F2328">«extend»</text>
+<text x="214" y="44" font-size="15" font-weight="700" fill="#1F2328">Plataforma ENINTI · Escena 2</text>
+<text x="105" y="272.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2328">Administrador</text>
+</svg>
+<figcaption>Diagrama de casos de uso · Escena 2 · el Administrador crea la cuenta, la planta y la suscripción</figcaption></figure>
+  </div>
   <div class="dialogo">
     <div class="accion"><b>En pantalla</b>Iniciar sesión con <span class="dato">admin@eninti.test</span> / <span class="dato">Admin.2026</span>. Abrir la <strong>campana</strong>.</div>
     <div class="linea bra"><span class="quien">Branyan</span><p class="dice">Entro como administrador, CU-03. La sesión dura ocho horas y, si alguien falla la contraseña cinco veces, el correo queda bloqueado quince minutos. En la campana ya me llegó el aviso: «Valentina Rojas Muñoz solicita una cuenta». Esa campana es el CU-37 y la tienen los tres perfiles.</p></div>
@@ -168,8 +531,59 @@ npm run dev</pre></li>
 
 <!-- ============================================================ ESCENA 3 -->
 <section class="escena" aria-labelledby="e3">
+  <div class="inicio-escena">
   <div class="escena-cab"><h2 id="e3">Escena 3 · Jeremy, cliente: su cuenta, la tarjeta y sus solicitudes</h2><span class="min">6:30 – 10:00</span></div>
   <div class="cus"><span class="cu">CU-04 Estado de cuenta</span><span class="cu">CU-09 Inscribir medio de pago</span><span class="cu">RF-19 Aceptar condiciones</span><span class="cu">CU-06 Ficha de planta</span><span class="cu nuevo">CU-36 Nueva planta</span><span class="cu">CU-07 Solicitar mantención</span></div>
+  <figure class="diagrama"><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1240 518" font-family="Calibri, Carlito, 'Segoe UI', Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<defs>
+  <marker id="abierta" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
+    <path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F2328" stroke-width="1.4"/></marker>
+  <marker id="hueca" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="15" markerHeight="15" orient="auto-start-reverse">
+    <path d="M1,1 L15,8 L1,15 Z" fill="#fff" stroke="#1F2328" stroke-width="1.4"/></marker>
+</defs>
+<rect x="200" y="20" width="840" height="474.0" fill="#fff" stroke="#1F2328" stroke-width="1.6"/>
+<polyline points="600.0,180 725.0,180" fill="none" stroke="#1F2328" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<line x1="127" y1="249.0" x2="280.0" y2="96" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="127" y1="249.0" x2="280.0" y2="180" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="127" y1="249.0" x2="280.0" y2="264" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="127" y1="249.0" x2="280.0" y2="348" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="127" y1="249.0" x2="280.0" y2="432" stroke="#1F2328" stroke-width="1.3"/>
+<polyline points="440,212.0 440,220 1020,220 1136,231" fill="none" stroke="#1F2328" stroke-width="1.3"/>
+<ellipse cx="440" cy="96" rx="160.0" ry="32.0" fill="#FDE8E8" stroke="#B71C1C" stroke-width="1.6"/>
+<ellipse cx="440" cy="180" rx="160.0" ry="32.0" fill="#FDE8E8" stroke="#B71C1C" stroke-width="1.6"/>
+<ellipse cx="440" cy="264" rx="160.0" ry="32.0" fill="#FDE8E8" stroke="#B71C1C" stroke-width="1.6"/>
+<ellipse cx="440" cy="348" rx="160.0" ry="32.0" fill="#E3F0FA" stroke="#0B5C8A" stroke-width="1.6"/>
+<ellipse cx="440" cy="432" rx="160.0" ry="32.0" fill="#FDE8E8" stroke="#B71C1C" stroke-width="1.6"/>
+<ellipse cx="860" cy="180" rx="135.0" ry="32.0" fill="#EEEEEE" stroke="#616161" stroke-width="1.6"/>
+<circle cx="105" cy="228.0" r="11" fill="#fff" stroke="#1F2328" stroke-width="2" fill="none"/>
+<line x1="105" y1="239.0" x2="105" y2="268.0" stroke="#1F2328" stroke-width="2" fill="none"/>
+<line x1="87" y1="249.0" x2="123" y2="249.0" stroke="#1F2328" stroke-width="2" fill="none"/>
+<polyline points="90,294.0 105,268.0 120,294.0" stroke="#1F2328" stroke-width="2" fill="none"/>
+<circle cx="1160" cy="210" r="11" fill="#fff" stroke="#1F2328" stroke-width="2" fill="none"/>
+<line x1="1160" y1="221" x2="1160" y2="250" stroke="#1F2328" stroke-width="2" fill="none"/>
+<line x1="1142" y1="231" x2="1178" y2="231" stroke="#1F2328" stroke-width="2" fill="none"/>
+<polyline points="1145,276 1160,250 1175,276" stroke="#1F2328" stroke-width="2" fill="none"/>
+<text x="440" y="90" text-anchor="middle" font-size="14.5" fill="#1F2328">Consultar estado de cuenta</text>
+<text x="440" y="107" text-anchor="middle" font-size="11" font-weight="700" fill="#B71C1C">CU-04 · HU-08</text>
+<text x="440" y="174" text-anchor="middle" font-size="14.5" fill="#1F2328">Inscribir medio de pago</text>
+<text x="440" y="191" text-anchor="middle" font-size="11" font-weight="700" fill="#B71C1C">CU-09 · HU-13</text>
+<text x="440" y="258" text-anchor="middle" font-size="14.5" fill="#1F2328">Consultar ficha de planta</text>
+<text x="440" y="275" text-anchor="middle" font-size="11" font-weight="700" fill="#B71C1C">CU-06 · HU-10</text>
+<text x="440" y="342" text-anchor="middle" font-size="14.5" fill="#1F2328">Solicitar nueva planta</text>
+<text x="440" y="359" text-anchor="middle" font-size="11" font-weight="700" fill="#0B5C8A">CU-36</text>
+<text x="440" y="426" text-anchor="middle" font-size="14.5" fill="#1F2328">Solicitar mantención</text>
+<text x="440" y="443" text-anchor="middle" font-size="11" font-weight="700" fill="#B71C1C">CU-07 · HU-11</text>
+<text x="860" y="174" text-anchor="middle" font-size="14.5" fill="#1F2328">Aceptar condiciones</text>
+<text x="860" y="191" text-anchor="middle" font-size="11" font-weight="700" fill="#616161">RF-19</text>
+<text x="662.5" y="173.0" text-anchor="middle" font-size="12" font-style="italic" fill="#1F2328">«include»</text>
+<text x="214" y="44" font-size="15" font-weight="700" fill="#1F2328">Plataforma ENINTI · Escena 3</text>
+<text x="105" y="314.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2328">Cliente</text>
+<text x="1160" y="296" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2328">Pasarela</text>
+<text x="1160" y="313" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2328">de pago</text>
+</svg>
+<figcaption>Diagrama de casos de uso · Escena 3 · la Cliente revisa su cuenta, inscribe su tarjeta (incluye aceptar condiciones) y hace sus solicitudes</figcaption></figure>
+  </div>
   <div class="dialogo">
     <div class="accion"><b>En pantalla</b><strong>Salir</strong> → entrar con <span class="dato">valentina.rojas@ejemplo.cl</span> / <span class="dato">Cliente.2026</span>.</div>
     <div class="linea jer"><span class="quien">Jeremy</span><p class="dice">Ya tengo cuenta. En «Mi cuenta» veo mi suscripción al día, cuántos meses he pagado y mi deuda, que es cero. Ese es el CU-04.</p></div>
@@ -187,8 +601,45 @@ npm run dev</pre></li>
 
 <!-- ============================================================ ESCENA 4 -->
 <section class="escena" aria-labelledby="e4">
+  <div class="inicio-escena">
   <div class="escena-cab"><h2 id="e4">Escena 4 · Branyan: aprueba la planta y programa la visita</h2><span class="min">10:00 – 12:30</span></div>
   <div class="cus"><span class="cu nuevo">CU-37 Notificaciones</span><span class="cu nuevo">CU-36 Nueva planta</span><span class="cu">CU-17 Atender solicitudes</span><span class="cu">CU-16 Programar y asignar</span></div>
+  <figure class="diagrama"><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1120 350" font-family="Calibri, Carlito, 'Segoe UI', Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<defs>
+  <marker id="abierta" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
+    <path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F2328" stroke-width="1.4"/></marker>
+  <marker id="hueca" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="15" markerHeight="15" orient="auto-start-reverse">
+    <path d="M1,1 L15,8 L1,15 Z" fill="#fff" stroke="#1F2328" stroke-width="1.4"/></marker>
+</defs>
+<rect x="200" y="20" width="840" height="306.0" fill="#fff" stroke="#1F2328" stroke-width="1.6"/>
+<polyline points="725.0,264 600.0,264" fill="none" stroke="#1F2328" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<line x1="127" y1="165.0" x2="280.0" y2="96" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="127" y1="165.0" x2="280.0" y2="180" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="127" y1="165.0" x2="280.0" y2="264" stroke="#1F2328" stroke-width="1.3"/>
+<ellipse cx="440" cy="96" rx="160.0" ry="32.0" fill="#E3F0FA" stroke="#0B5C8A" stroke-width="1.6"/>
+<ellipse cx="440" cy="180" rx="160.0" ry="32.0" fill="#E3F0FA" stroke="#0B5C8A" stroke-width="1.6"/>
+<ellipse cx="440" cy="264" rx="160.0" ry="32.0" fill="#FDE8E8" stroke="#B71C1C" stroke-width="1.6"/>
+<ellipse cx="860" cy="264" rx="135.0" ry="32.0" fill="#FDE8E8" stroke="#B71C1C" stroke-width="1.6"/>
+<circle cx="105" cy="144.0" r="11" fill="#fff" stroke="#1F2328" stroke-width="2" fill="none"/>
+<line x1="105" y1="155.0" x2="105" y2="184.0" stroke="#1F2328" stroke-width="2" fill="none"/>
+<line x1="87" y1="165.0" x2="123" y2="165.0" stroke="#1F2328" stroke-width="2" fill="none"/>
+<polyline points="90,210.0 105,184.0 120,210.0" stroke="#1F2328" stroke-width="2" fill="none"/>
+<text x="440" y="90" text-anchor="middle" font-size="14.5" fill="#1F2328">Revisar notificaciones</text>
+<text x="440" y="107" text-anchor="middle" font-size="11" font-weight="700" fill="#0B5C8A">CU-37</text>
+<text x="440" y="174" text-anchor="middle" font-size="14.5" fill="#1F2328">Atender solicitudes de nueva planta</text>
+<text x="440" y="191" text-anchor="middle" font-size="11" font-weight="700" fill="#0B5C8A">CU-36</text>
+<text x="440" y="258" text-anchor="middle" font-size="14.5" fill="#1F2328">Programar y asignar mantención</text>
+<text x="440" y="275" text-anchor="middle" font-size="11" font-weight="700" fill="#B71C1C">CU-16 · HU-04, HU-17</text>
+<text x="860" y="250" text-anchor="middle" font-size="14.5" fill="#1F2328">Atender solicitudes</text>
+<text x="860" y="266" text-anchor="middle" font-size="14.5" fill="#1F2328">de mantención</text>
+<text x="860" y="283" text-anchor="middle" font-size="11" font-weight="700" fill="#B71C1C">CU-17 · HU-11</text>
+<text x="662.5" y="257.0" text-anchor="middle" font-size="12" font-style="italic" fill="#1F2328">«extend»</text>
+<text x="214" y="44" font-size="15" font-weight="700" fill="#1F2328">Plataforma ENINTI · Escena 4</text>
+<text x="105" y="230.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2328">Administrador</text>
+</svg>
+<figcaption>Diagrama de casos de uso · Escena 4 · el Administrador aprueba la nueva planta y programa la visita</figcaption></figure>
+  </div>
   <div class="dialogo">
     <div class="accion"><b>En pantalla</b><strong>Salir</strong> → entrar como administrador → abrir la <strong>campana</strong>.</div>
     <div class="linea bra"><span class="quien">Branyan</span><p class="dice">Volví como administrador y la campana me muestra tres avisos nuevos: la cuenta de Valentina, su nueva planta y su solicitud de mantención.</p></div>
@@ -204,8 +655,45 @@ npm run dev</pre></li>
 
 <!-- ============================================================ ESCENA 5 -->
 <section class="escena" aria-labelledby="e5">
+  <div class="inicio-escena">
   <div class="escena-cab"><h2 id="e5">Escena 5 · Rachel, técnica: atiende la visita</h2><span class="min">12:30 – 15:30</span></div>
   <div class="cus"><span class="cu nuevo">CU-37 Notificaciones</span><span class="cu">CU-10 Consultar agenda</span><span class="cu">CU-11 Gestionar orden</span><span class="cu">CU-12 Registrar actividades</span></div>
+  <figure class="diagrama"><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1120 350" font-family="Calibri, Carlito, 'Segoe UI', Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<defs>
+  <marker id="abierta" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
+    <path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F2328" stroke-width="1.4"/></marker>
+  <marker id="hueca" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="15" markerHeight="15" orient="auto-start-reverse">
+    <path d="M1,1 L15,8 L1,15 Z" fill="#fff" stroke="#1F2328" stroke-width="1.4"/></marker>
+</defs>
+<rect x="200" y="20" width="840" height="306.0" fill="#fff" stroke="#1F2328" stroke-width="1.6"/>
+<polyline points="725.0,264 600.0,264" fill="none" stroke="#1F2328" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<line x1="127" y1="165.0" x2="280.0" y2="96" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="127" y1="165.0" x2="280.0" y2="180" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="127" y1="165.0" x2="280.0" y2="264" stroke="#1F2328" stroke-width="1.3"/>
+<ellipse cx="440" cy="96" rx="160.0" ry="32.0" fill="#E3F0FA" stroke="#0B5C8A" stroke-width="1.6"/>
+<ellipse cx="440" cy="180" rx="160.0" ry="32.0" fill="#FDE8E8" stroke="#B71C1C" stroke-width="1.6"/>
+<ellipse cx="440" cy="264" rx="160.0" ry="32.0" fill="#FDE8E8" stroke="#B71C1C" stroke-width="1.6"/>
+<ellipse cx="860" cy="264" rx="135.0" ry="32.0" fill="#FDE8E8" stroke="#B71C1C" stroke-width="1.6"/>
+<circle cx="105" cy="144.0" r="11" fill="#fff" stroke="#1F2328" stroke-width="2" fill="none"/>
+<line x1="105" y1="155.0" x2="105" y2="184.0" stroke="#1F2328" stroke-width="2" fill="none"/>
+<line x1="87" y1="165.0" x2="123" y2="165.0" stroke="#1F2328" stroke-width="2" fill="none"/>
+<polyline points="90,210.0 105,184.0 120,210.0" stroke="#1F2328" stroke-width="2" fill="none"/>
+<text x="440" y="90" text-anchor="middle" font-size="14.5" fill="#1F2328">Revisar notificaciones</text>
+<text x="440" y="107" text-anchor="middle" font-size="11" font-weight="700" fill="#0B5C8A">CU-37</text>
+<text x="440" y="174" text-anchor="middle" font-size="14.5" fill="#1F2328">Consultar agenda</text>
+<text x="440" y="191" text-anchor="middle" font-size="11" font-weight="700" fill="#B71C1C">CU-10 · HU-14</text>
+<text x="440" y="258" text-anchor="middle" font-size="14.5" fill="#1F2328">Gestionar orden de trabajo</text>
+<text x="440" y="275" text-anchor="middle" font-size="11" font-weight="700" fill="#B71C1C">CU-11 · HU-16</text>
+<text x="860" y="250" text-anchor="middle" font-size="14.5" fill="#1F2328">Registrar actividades y</text>
+<text x="860" y="266" text-anchor="middle" font-size="14.5" fill="#1F2328">enviar al cliente</text>
+<text x="860" y="283" text-anchor="middle" font-size="11" font-weight="700" fill="#B71C1C">CU-12 · HU-05</text>
+<text x="662.5" y="257.0" text-anchor="middle" font-size="12" font-style="italic" fill="#1F2328">«extend»</text>
+<text x="214" y="44" font-size="15" font-weight="700" fill="#1F2328">Plataforma ENINTI · Escena 5</text>
+<text x="105" y="230.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2328">Trabajador</text>
+</svg>
+<figcaption>Diagrama de casos de uso · Escena 5 · el Trabajador atiende la orden y la envía al cliente</figcaption></figure>
+  </div>
   <div class="dialogo">
     <div class="accion"><b>En pantalla</b><strong>Salir</strong> → entrar con <span class="dato">pedro.ramirez@eninti.test</span> / <span class="dato">Trabajador.2026</span>. Abrir la <strong>campana</strong>. (Si pueden, mostrar esta parte en el celular).</div>
     <div class="linea rac"><span class="quien">Rachel</span><p class="dice">Yo soy Pedro, el técnico. La campana me avisa: «Te asignaron una visita». En mi agenda, CU-10, veo solo mis visitas, ordenadas por fecha y con un botón para abrir el mapa. La pantalla está pensada para el celular, porque el técnico trabaja en terreno.</p></div>
@@ -222,8 +710,40 @@ npm run dev</pre></li>
 
 <!-- ============================================================ ESCENA 6 -->
 <section class="escena" aria-labelledby="e6">
+  <div class="inicio-escena">
   <div class="escena-cab"><h2 id="e6">Escena 6 · Jeremy, cliente: confirma el trabajo</h2><span class="min">15:30 – 16:45</span></div>
   <div class="cus"><span class="cu nuevo">CU-37 Notificaciones</span><span class="cu nuevo">CU-23 Confirmar cierre</span><span class="cu">CU-05 Consultar mantenciones</span></div>
+  <figure class="diagrama"><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1120 266" font-family="Calibri, Carlito, 'Segoe UI', Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<defs>
+  <marker id="abierta" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
+    <path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F2328" stroke-width="1.4"/></marker>
+  <marker id="hueca" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="15" markerHeight="15" orient="auto-start-reverse">
+    <path d="M1,1 L15,8 L1,15 Z" fill="#fff" stroke="#1F2328" stroke-width="1.4"/></marker>
+</defs>
+<rect x="200" y="20" width="840" height="222.0" fill="#fff" stroke="#1F2328" stroke-width="1.6"/>
+<polyline points="725.0,180 600.0,180" fill="none" stroke="#1F2328" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<line x1="127" y1="123.0" x2="280.0" y2="96" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="127" y1="123.0" x2="280.0" y2="180" stroke="#1F2328" stroke-width="1.3"/>
+<ellipse cx="440" cy="96" rx="160.0" ry="32.0" fill="#E3F0FA" stroke="#0B5C8A" stroke-width="1.6"/>
+<ellipse cx="440" cy="180" rx="160.0" ry="32.0" fill="#FDE8E8" stroke="#B71C1C" stroke-width="1.6"/>
+<ellipse cx="860" cy="180" rx="135.0" ry="32.0" fill="#E3F0FA" stroke="#0B5C8A" stroke-width="1.6"/>
+<circle cx="105" cy="102.0" r="11" fill="#fff" stroke="#1F2328" stroke-width="2" fill="none"/>
+<line x1="105" y1="113.0" x2="105" y2="142.0" stroke="#1F2328" stroke-width="2" fill="none"/>
+<line x1="87" y1="123.0" x2="123" y2="123.0" stroke="#1F2328" stroke-width="2" fill="none"/>
+<polyline points="90,168.0 105,142.0 120,168.0" stroke="#1F2328" stroke-width="2" fill="none"/>
+<text x="440" y="90" text-anchor="middle" font-size="14.5" fill="#1F2328">Revisar notificaciones</text>
+<text x="440" y="107" text-anchor="middle" font-size="11" font-weight="700" fill="#0B5C8A">CU-37</text>
+<text x="440" y="174" text-anchor="middle" font-size="14.5" fill="#1F2328">Consultar mantenciones</text>
+<text x="440" y="191" text-anchor="middle" font-size="11" font-weight="700" fill="#B71C1C">CU-05 · HU-09</text>
+<text x="860" y="174" text-anchor="middle" font-size="14.5" fill="#1F2328">Confirmar cierre de orden</text>
+<text x="860" y="191" text-anchor="middle" font-size="11" font-weight="700" fill="#0B5C8A">CU-23</text>
+<text x="662.5" y="173.0" text-anchor="middle" font-size="12" font-style="italic" fill="#1F2328">«extend»</text>
+<text x="214" y="44" font-size="15" font-weight="700" fill="#1F2328">Plataforma ENINTI · Escena 6</text>
+<text x="105" y="188.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2328">Cliente</text>
+</svg>
+<figcaption>Diagrama de casos de uso · Escena 6 · la Cliente confirma el cierre de la orden</figcaption></figure>
+  </div>
   <div class="dialogo">
     <div class="accion"><b>En pantalla</b><strong>Salir</strong> → entrar como Valentina → abrir la <strong>campana</strong> → <strong>Mantenciones</strong>.</div>
     <div class="linea jer"><span class="quien">Jeremy</span><p class="dice">De vuelta como Valentina, la campana me dice que registraron mi nueva planta, que programaron la visita y que el técnico terminó el trabajo. En «Mantenciones» veo lo que hizo Pedro y su foto.</p></div>
@@ -235,8 +755,63 @@ npm run dev</pre></li>
 
 <!-- ============================================================ ESCENA 7 -->
 <section class="escena" aria-labelledby="e7">
+  <div class="inicio-escena">
   <div class="escena-cab"><h2 id="e7">Escena 7 · Branyan, administrador: el dinero</h2><span class="min">16:45 – 19:30</span></div>
   <div class="cus"><span class="cu nuevo">CU-34 Cobro automático</span><span class="cu">CU-20 Cuotas y cargos</span><span class="cu">CU-18 Impagos</span><span class="cu">CU-22 Pago manual</span><span class="cu">CU-19 Pagos del mes</span></div>
+  <figure class="diagrama"><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1240 413" font-family="Calibri, Carlito, 'Segoe UI', Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<defs>
+  <marker id="abierta" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
+    <path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F2328" stroke-width="1.4"/></marker>
+  <marker id="hueca" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="15" markerHeight="15" orient="auto-start-reverse">
+    <path d="M1,1 L15,8 L1,15 Z" fill="#fff" stroke="#1F2328" stroke-width="1.4"/></marker>
+</defs>
+<rect x="200" y="20" width="840" height="366.0" fill="#fff" stroke="#1F2328" stroke-width="1.6"/>
+<polyline points="725.0,96 600.0,96" fill="none" stroke="#1F2328" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<polyline points="725.0,180 600.0,264" fill="none" stroke="#1F2328" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<line x1="127" y1="165.0" x2="280.0" y2="96" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="127" y1="165.0" x2="280.0" y2="180" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="127" y1="165.0" x2="280.0" y2="264" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="1136" y1="180" x2="995.0" y2="180" stroke="#1F2328" stroke-width="1.3"/>
+<polyline points="440,296.0 440,304 1020,304 1136,315" fill="none" stroke="#1F2328" stroke-width="1.3"/>
+<ellipse cx="440" cy="96" rx="160.0" ry="32.0" fill="#FDE8E8" stroke="#B71C1C" stroke-width="1.6"/>
+<ellipse cx="440" cy="180" rx="160.0" ry="32.0" fill="#FDE8E8" stroke="#B71C1C" stroke-width="1.6"/>
+<ellipse cx="440" cy="264" rx="160.0" ry="32.0" fill="#FDE8E8" stroke="#B71C1C" stroke-width="1.6"/>
+<ellipse cx="860" cy="96" rx="135.0" ry="32.0" fill="#FDE8E8" stroke="#B71C1C" stroke-width="1.6"/>
+<ellipse cx="860" cy="180" rx="135.0" ry="32.0" fill="#E3F0FA" stroke="#0B5C8A" stroke-width="1.6"/>
+<circle cx="105" cy="144.0" r="11" fill="#fff" stroke="#1F2328" stroke-width="2" fill="none"/>
+<line x1="105" y1="155.0" x2="105" y2="184.0" stroke="#1F2328" stroke-width="2" fill="none"/>
+<line x1="87" y1="165.0" x2="123" y2="165.0" stroke="#1F2328" stroke-width="2" fill="none"/>
+<polyline points="90,210.0 105,184.0 120,210.0" stroke="#1F2328" stroke-width="2" fill="none"/>
+<circle cx="1160" cy="159" r="11" fill="#fff" stroke="#1F2328" stroke-width="2" fill="none"/>
+<line x1="1160" y1="170" x2="1160" y2="199" stroke="#1F2328" stroke-width="2" fill="none"/>
+<line x1="1142" y1="180" x2="1178" y2="180" stroke="#1F2328" stroke-width="2" fill="none"/>
+<polyline points="1145,225 1160,199 1175,225" stroke="#1F2328" stroke-width="2" fill="none"/>
+<circle cx="1160" cy="294" r="11" fill="#fff" stroke="#1F2328" stroke-width="2" fill="none"/>
+<line x1="1160" y1="305" x2="1160" y2="334" stroke="#1F2328" stroke-width="2" fill="none"/>
+<line x1="1142" y1="315" x2="1178" y2="315" stroke="#1F2328" stroke-width="2" fill="none"/>
+<polyline points="1145,360 1160,334 1175,360" stroke="#1F2328" stroke-width="2" fill="none"/>
+<text x="440" y="90" text-anchor="middle" font-size="14.5" fill="#1F2328">Consultar impagos</text>
+<text x="440" y="107" text-anchor="middle" font-size="11" font-weight="700" fill="#B71C1C">CU-18 · HU-01</text>
+<text x="440" y="174" text-anchor="middle" font-size="14.5" fill="#1F2328">Listado mensual de pagos</text>
+<text x="440" y="191" text-anchor="middle" font-size="11" font-weight="700" fill="#B71C1C">CU-19 · HU-06</text>
+<text x="440" y="258" text-anchor="middle" font-size="14.5" fill="#1F2328">Generar cuotas y procesar cargos</text>
+<text x="440" y="275" text-anchor="middle" font-size="11" font-weight="700" fill="#B71C1C">CU-20 · HU-13</text>
+<text x="860" y="90" text-anchor="middle" font-size="14.5" fill="#1F2328">Registrar pago manual</text>
+<text x="860" y="107" text-anchor="middle" font-size="11" font-weight="700" fill="#B71C1C">CU-22 · HU-02</text>
+<text x="662.5" y="89.0" text-anchor="middle" font-size="12" font-style="italic" fill="#1F2328">«extend»</text>
+<text x="860" y="174" text-anchor="middle" font-size="14.5" fill="#1F2328">Cobro automático diario</text>
+<text x="860" y="191" text-anchor="middle" font-size="11" font-weight="700" fill="#0B5C8A">CU-34</text>
+<text x="662.5" y="215.0" text-anchor="middle" font-size="12" font-style="italic" fill="#1F2328">«include»</text>
+<text x="214" y="44" font-size="15" font-weight="700" fill="#1F2328">Plataforma ENINTI · Escena 7</text>
+<text x="105" y="230.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2328">Administrador</text>
+<text x="1160" y="245" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2328">Reloj del</text>
+<text x="1160" y="262" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2328">sistema</text>
+<text x="1160" y="380" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2328">Pasarela</text>
+<text x="1160" y="397" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2328">de pago</text>
+</svg>
+<figcaption>Diagrama de casos de uso · Escena 7 · el Administrador gestiona cobros, impagos y pagos</figcaption></figure>
+  </div>
   <div class="dialogo">
     <div class="accion"><b>En pantalla</b><strong>Salir</strong> → entrar como administrador → <strong>Pagos del mes</strong> → <strong>Ejecutar ahora</strong>.</div>
     <div class="linea bra"><span class="quien">Branyan</span><p class="dice">Para cerrar, el dinero. Todos los días el sistema genera las cuotas del mes y cobra las que vencen; eso es el CU-34. Lo ejecuto ahora para mostrarlo: una cuota nueva y un cobro aprobado. Es la cuota de Valentina, cobrada a la tarjeta que inscribió Jeremy.</p></div>

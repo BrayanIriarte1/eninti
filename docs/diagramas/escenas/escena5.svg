@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="350" viewBox="0 0 1120 350" font-family="Calibri, Carlito, 'Segoe UI', Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<defs>
+  <marker id="abierta" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
+    <path d="M1,1 L11,6 L1,11" fill="none" stroke="#1F2328" stroke-width="1.4"/></marker>
+  <marker id="hueca" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="15" markerHeight="15" orient="auto-start-reverse">
+    <path d="M1,1 L15,8 L1,15 Z" fill="#fff" stroke="#1F2328" stroke-width="1.4"/></marker>
+</defs>
+<rect x="200" y="20" width="840" height="306.0" fill="#fff" stroke="#1F2328" stroke-width="1.6"/>
+<polyline points="725.0,264 600.0,264" fill="none" stroke="#1F2328" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#abierta)"/>
+<line x1="127" y1="165.0" x2="280.0" y2="96" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="127" y1="165.0" x2="280.0" y2="180" stroke="#1F2328" stroke-width="1.3"/>
+<line x1="127" y1="165.0" x2="280.0" y2="264" stroke="#1F2328" stroke-width="1.3"/>
+<ellipse cx="440" cy="96" rx="160.0" ry="32.0" fill="#E3F0FA" stroke="#0B5C8A" stroke-width="1.6"/>
+<ellipse cx="440" cy="180" rx="160.0" ry="32.0" fill="#FDE8E8" stroke="#B71C1C" stroke-width="1.6"/>
+<ellipse cx="440" cy="264" rx="160.0" ry="32.0" fill="#FDE8E8" stroke="#B71C1C" stroke-width="1.6"/>
+<ellipse cx="860" cy="264" rx="135.0" ry="32.0" fill="#FDE8E8" stroke="#B71C1C" stroke-width="1.6"/>
+<circle cx="105" cy="144.0" r="11" fill="#fff" stroke="#1F2328" stroke-width="2" fill="none"/>
+<line x1="105" y1="155.0" x2="105" y2="184.0" stroke="#1F2328" stroke-width="2" fill="none"/>
+<line x1="87" y1="165.0" x2="123" y2="165.0" stroke="#1F2328" stroke-width="2" fill="none"/>
+<polyline points="90,210.0 105,184.0 120,210.0" stroke="#1F2328" stroke-width="2" fill="none"/>
+<text x="440" y="90" text-anchor="middle" font-size="14.5" fill="#1F2328">Revisar notificaciones</text>
+<text x="440" y="107" text-anchor="middle" font-size="11" font-weight="700" fill="#0B5C8A">CU-37</text>
+<text x="440" y="174" text-anchor="middle" font-size="14.5" fill="#1F2328">Consultar agenda</text>
+<text x="440" y="191" text-anchor="middle" font-size="11" font-weight="700" fill="#B71C1C">CU-10 · HU-14</text>
+<text x="440" y="258" text-anchor="middle" font-size="14.5" fill="#1F2328">Gestionar orden de trabajo</text>
+<text x="440" y="275" text-anchor="middle" font-size="11" font-weight="700" fill="#B71C1C">CU-11 · HU-16</text>
+<text x="860" y="250" text-anchor="middle" font-size="14.5" fill="#1F2328">Registrar actividades y</text>
+<text x="860" y="266" text-anchor="middle" font-size="14.5" fill="#1F2328">enviar al cliente</text>
+<text x="860" y="283" text-anchor="middle" font-size="11" font-weight="700" fill="#B71C1C">CU-12 · HU-05</text>
+<text x="662.5" y="257.0" text-anchor="middle" font-size="12" font-style="italic" fill="#1F2328">«extend»</text>
+<text x="214" y="44" font-size="15" font-weight="700" fill="#1F2328">Plataforma ENINTI · Escena 5</text>
+<text x="105" y="230.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2328">Trabajador</text>
+</svg>
