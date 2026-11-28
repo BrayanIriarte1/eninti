@@ -11,7 +11,8 @@
     "test": "node --test",
     "db:respaldo": "node --env-file-if-exists=.env scripts/db-respaldo.js",
     "test:integracion": "node --env-file-if-exists=.env scripts/integracion.js",
-    "db:restaurar": "node --env-file-if-exists=.env scripts/db-restaurar.js"
+    "db:restaurar": "node --env-file-if-exists=.env scripts/db-restaurar.js",
+    "db:demo": "node --env-file-if-exists=.env scripts/db-demo.js"
   },
   "engines": {
     "node": ">=22.9"

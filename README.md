@@ -180,6 +180,7 @@ ENINTI/
 - [docs/MANUAL.md](docs/MANUAL.md) — manual de uso por perfil y resumen de la API.
 - [docs/CASOS_DE_USO_ACTUALIZADOS.md](docs/CASOS_DE_USO_ACTUALIZADOS.md) — casos de uso CU-01 a CU-37 con diagramas PlantUML.
 - [docs/pruebas/MATRIZ_DE_PRUEBAS.md](docs/pruebas/MATRIZ_DE_PRUEBAS.md) — verificación de cada historia y de los requerimientos no funcionales.
+- [docs/GRABACION.md](docs/GRABACION.md) — preparar el sitio publicado para grabar la demostración (`npm run db:demo --prefix backend`).
 - [docs/actas/GUION_UAT.md](docs/actas/GUION_UAT.md) y [docs/actas/ACTA_DE_ACEPTACION.md](docs/actas/ACTA_DE_ACEPTACION.md) — prueba de aceptación con ENINTI.
 - **Documentación interactiva de la API (Swagger UI):** con los servidores arriba, abre
   http://localhost:5174/api/docs (o http://localhost:3001/api/docs). Documenta 81 operaciones de las 82 rutas de la API, con
