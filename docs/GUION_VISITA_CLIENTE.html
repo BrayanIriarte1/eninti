@@ -1,0 +1,227 @@
+<meta charset="utf-8">
+<title>Visita de ENINTI · Guion</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: guion de grabación en una columna; cada escena = acotaciones (pantalla, código, base de datos) + parlamentos con el nombre a la izquierda. */
+:root {
+  --bg: #f3f6f9; --panel: #ffffff; --fg: #16212c; --muted: #566573; --line: #d6dee6;
+  --navy: #0b3d5c; --accent: #0b5c8a; --sun: #f2b705; --sun-soft: #fff4cc;
+  --jer: #0b5c8a; --jer-soft: #e3f0fa;
+  --bra: #a3241f; --bra-soft: #fbe7e6;
+  --rac: #1c6b45; --rac-soft: #e2f3ea;
+  --code-bg: #0f2433; --code-fg: #e4eef5;
+  --f-display: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c1620; --panel: #13212d; --fg: #e6edf3; --muted: #9fb0bf; --line: #24384a;
+    --navy: #9cd2f3; --accent: #6cbbe9; --sun: #f5c22e; --sun-soft: #3a3010;
+    --jer: #7cc4ef; --jer-soft: #14304a; --bra: #ff9d97; --bra-soft: #3a1c1b; --rac: #7fd8a8; --rac-soft: #15342a;
+    --code-bg: #07121b; --code-fg: #d8e6f0; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0c1620; --panel: #13212d; --fg: #e6edf3; --muted: #9fb0bf; --line: #24384a;
+  --navy: #9cd2f3; --accent: #6cbbe9; --sun: #f5c22e; --sun-soft: #3a3010;
+  --jer: #7cc4ef; --jer-soft: #14304a; --bra: #ff9d97; --bra-soft: #3a1c1b; --rac: #7fd8a8; --rac-soft: #15342a;
+  --code-bg: #07121b; --code-fg: #d8e6f0; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 var(--f-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 4rem; }
+.envoltura { max-width: 980px; margin: 0 auto; display: grid; gap: 2rem; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800; color: var(--navy); }
+h2 { font-size: 1.35rem; font-weight: 800; color: var(--navy); }
+h3 { font-size: 1.05rem; font-weight: 700; }
+p { margin: 0; }
+code { font-family: var(--f-mono); font-size: .86em; background: var(--bg); border: 1px solid var(--line); border-radius: 5px; padding: 0 .3em; overflow-wrap: anywhere; }
+
+.cabecera { padding-top: 2.2rem; display: grid; gap: .9rem; }
+.cabecera > p { color: var(--muted); max-width: 70ch; }
+.elenco { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .8rem; }
+.persona { border-radius: 12px; padding: .9rem 1rem; display: grid; gap: .2rem; border: 1px solid var(--line); background: var(--panel); }
+.persona strong { font: 800 1.05rem/1.2 var(--f-display); }
+.persona span { color: var(--muted); font-size: .9rem; }
+.persona.jer strong { color: var(--jer); } .persona.bra strong { color: var(--bra); } .persona.rac strong { color: var(--rac); }
+
+.caja { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem 1.25rem; display: grid; gap: .7rem; min-width: 0; }
+.caja ul { margin: 0; padding-left: 1.2rem; display: grid; gap: .35rem; }
+pre.cmd { margin: .3rem 0 0; background: var(--code-bg); color: var(--code-fg); padding: .7rem .9rem; border-radius: 8px; overflow-x: auto; font: .84rem/1.5 var(--f-mono); }
+.tabla-envoltura { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+th, td { text-align: left; padding: .5rem .65rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font: 600 .74rem/1.2 var(--f-body); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+
+/* Escenas */
+.escena { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 1.2rem 1.3rem 1.35rem; display: grid; gap: 1rem; }
+.escena-cab { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .4rem 1rem; }
+.escena-cab .min { font: 700 .82rem/1 var(--f-body); color: var(--muted); font-variant-numeric: tabular-nums; }
+.cus { display: flex; flex-wrap: wrap; gap: .35rem; }
+.cu { font: 700 .72rem/1 var(--f-mono); padding: .3rem .45rem; border-radius: 6px; background: var(--bra-soft); color: var(--bra); }
+.cu.nuevo { background: var(--jer-soft); color: var(--jer); }
+
+.dialogo { display: grid; gap: .75rem; }
+.linea { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: .9rem; align-items: start; }
+.quien { font: 800 .8rem/1.6 var(--f-display); letter-spacing: .05em; text-transform: uppercase; text-align: right; padding-top: .1rem; }
+.linea.jer .quien { color: var(--jer); } .linea.bra .quien { color: var(--bra); } .linea.rac .quien { color: var(--rac); }
+.linea.todos .quien { color: var(--muted); }
+.dice { font-size: 1.02rem; }
+.accion { margin-left: calc(92px + .9rem); display: block; padding: .6rem .85rem; border-radius: 8px; background: var(--bg); border: 1px dashed var(--line); font-size: .92rem; color: var(--fg); }
+.accion b { display: block; margin-bottom: .35rem; font: 700 .7rem/1 var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.accion.codigo { border-style: solid; border-color: transparent; background: var(--code-bg); color: var(--code-fg); }
+.accion.codigo b { color: #9fc2da; }
+.accion.codigo code { background: transparent; border-color: #2a4458; color: var(--code-fg); }
+.accion.bd { border-style: solid; border-color: transparent; background: var(--sun-soft); }
+.dato { font-family: var(--f-mono); font-size: .88em; font-weight: 500; background: var(--panel); border: 1px solid var(--line); border-radius: 5px; padding: 0 .3em; overflow-wrap: anywhere; }
+.nota-pie { color: var(--muted); font-size: .88rem; }
+
+.caja > *, .caja li, .dialogo > *, .accion > *, .escena > * { min-width: 0; }
+.accion { min-width: 0; overflow-wrap: anywhere; }
+
+/* Diagramas de casos de uso de cada escena */
+.diagrama { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: .6rem; display: grid; gap: .35rem; break-inside: avoid; }
+.diagrama svg { width: 100%; height: auto; display: block; }
+.diagrama figcaption { font-size: .82rem; color: #566573; text-align: center; }
+.inicio-escena { display: grid; gap: 1rem; }
+.diagramas-dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: .8rem; }
+@media print {
+  .accion, .linea, .diagrama, .persona, pre.cmd, tr { break-inside: avoid; }
+  .escena-cab, .cus, h2 { break-after: avoid; }
+  .inicio-escena { break-inside: avoid; }
+  .escena { display: block; }
+  .escena > * + * { margin-top: 1rem; }
+  .dialogo { display: block; }
+  .dialogo > * + * { margin-top: .75rem; }
+}
+@media (max-width: 640px) {
+  .linea { grid-template-columns: 1fr; gap: .1rem; }
+  .quien { text-align: left; }
+  .accion { margin-left: 0; }
+}
+</style>
+
+<style>
+[hidden] { display: none !important; }
+.pestanas { display: flex; flex-wrap: wrap; gap: .5rem; }
+.pestanas a { text-decoration: none; font: 700 .95rem/1 var(--f-display); padding: .7rem 1rem; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); }
+.pestanas a[aria-current="true"] { background: var(--navy); color: var(--panel); border-color: transparent; }
+.pestanas a:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+.persona-seccion { display: grid; gap: 1.6rem; }
+.persona-cab { border-radius: 14px; padding: 1.2rem 1.3rem; display: grid; gap: .5rem; border: 1px solid var(--line); background: var(--panel); }
+.persona-cab h2 { font-size: 1.6rem; }
+.persona-cab.jer { border-top: 5px solid var(--jer); } .persona-cab.bra { border-top: 5px solid var(--bra); } .persona-cab.rac { border-top: 5px solid var(--rac); }
+.persona-cab p { color: var(--muted); }
+.pausa { border: 2px dashed var(--sun); background: var(--sun-soft); border-radius: 12px; padding: 1rem 1.2rem; display: grid; gap: .5rem; break-inside: avoid; }
+.pausa h3 { color: var(--fg); }
+.pausa ol { margin: 0; padding-left: 1.2rem; display: grid; gap: .3rem; }
+.montaje ol { margin: 0; padding-left: 1.2rem; display: grid; gap: .35rem; }
+@media print { .pestanas { display: none; } .persona-seccion { break-before: page; } body[data-solo] .persona-seccion { break-before: auto; } }
+</style>
+
+
+<style>
+.gana { display: block; margin-left: calc(92px + .9rem); padding: .55rem .85rem; border-radius: 8px; background: var(--rac-soft); color: var(--fg); font-size: .93rem; break-inside: avoid; }
+.gana b { display: block; margin-bottom: .3rem; font: 700 .7rem/1 var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--rac); }
+.agenda { width: 100%; }
+.agenda td:first-child { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
+.preguntas { display: grid; gap: .9rem; }
+.pregunta-cliente { display: grid; gap: .35rem; break-inside: avoid; }
+.pregunta-cliente label { font-weight: 600; }
+.pregunta-cliente textarea { font: inherit; width: 100%; min-height: 3.2rem; padding: .5rem .65rem; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); resize: vertical; }
+.pregunta-cliente textarea:focus-visible { outline: 3px solid var(--sun); outline-offset: 1px; }
+.botonera { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.botonera button { font: 600 .9rem/1 var(--f-body); padding: .65rem 1rem; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer; }
+.botonera button.principal { background: var(--navy); color: var(--panel); border-color: transparent; }
+.botonera button:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+.estado-notas { color: var(--muted); font-size: .88rem; }
+.respuestas dt { font-weight: 700; }
+.respuestas dd { margin: .2rem 0 .9rem; color: var(--fg); }
+@media (max-width: 640px) { .gana { margin-left: 0; } }
+@media print { .pregunta-cliente textarea { min-height: 4.5rem; } .botonera { display: none; } }
+</style>
+
+<div class="envoltura">
+<header class="cabecera">
+  <h1>Guion para la visita de ENINTI</h1>
+  <p>Presentación del prototipo a la gerencia de ENINTI y recolección de su retroalimentación. Unos 30 minutos de demostración y 15 de conversación. Se habla de lo que gana la empresa, no de código. Toda la demostración se ensayó hoy con la versión actual de <code>main</code> (29 pasos, sin errores).</p>
+  <div class="elenco">
+    <div class="persona jer"><strong>Jeremy</strong><span>Abre la reunión y presenta el portal del cliente</span></div>
+    <div class="persona bra"><strong>Branyan</strong><span>Presenta el panel de administración y los cobros</span></div>
+    <div class="persona rac"><strong>Rachel</strong><span>Presenta al técnico en terreno y cierra con el estado del proyecto</span></div>
+  </div>
+</header>
+
+<section class="caja">
+  <h2>Agenda</h2>
+  <div class="tabla-envoltura"><table class="agenda">
+    <thead><tr><th>Minuto</th><th>Bloque</th><th>Quién</th></tr></thead>
+    <tbody>
+      <tr><td>0:00</td><td>Bienvenida y el problema</td><td>Jeremy</td></tr>
+      <tr><td>3:00</td><td>Una clienta nueva pide su cuenta</td><td>Jeremy</td></tr>
+      <tr><td>5:00</td><td>La administración la da de alta</td><td>Branyan</td></tr>
+      <tr><td>8:00</td><td>La clienta usa su portal</td><td>Jeremy</td></tr>
+      <tr><td>13:00</td><td>La administración programa la visita</td><td>Branyan</td></tr>
+      <tr><td>16:00</td><td>El técnico atiende en terreno</td><td>Rachel</td></tr>
+      <tr><td>20:00</td><td>La clienta confirma el trabajo</td><td>Jeremy</td></tr>
+      <tr><td>22:00</td><td>El control del dinero</td><td>Branyan</td></tr>
+      <tr><td>26:00</td><td>Qué está listo y qué falta</td><td>Rachel</td></tr>
+      <tr><td>30:00</td><td>Retroalimentación del cliente</td><td>Los tres</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<div class="caja"><h3>Antes de grabar</h3><ol style="margin:0;padding-left:1.2rem;display:grid;gap:.35rem"><li>Base de datos limpia: <code>psql -U postgres -c "DROP DATABASE eninti WITH (FORCE);" -c "CREATE DATABASE eninti;"</code>, luego <code>npm run db:init --prefix backend</code> y <code>npm run dev</code>. <strong>No ejecuten <code>db:demo</code></strong>: esta demo parte de los datos de prueba iniciales.</li><li>Probar el proyector o la pantalla grande antes de que llegue el cliente. Aumentar el zoom del navegador a 125 % para que se lea desde lejos.</li><li>Una foto cualquiera en el escritorio (o un celular con la app abierta para la parte del técnico).</li><li>Empezar sin sesión iniciada, en la portada. Para cambiar de perfil, siempre <strong>Salir</strong> (abajo a la izquierda).</li><li>Definir quién maneja el teclado en cada bloque. Lo más simple es que lo maneje quien está hablando.</li><li>Tener a mano el informe del proyecto por si preguntan por costos o plazos.</li></ol></div>
+
+<section class="escena" aria-labelledby="v0"><div class="inicio-escena"><div class="escena-cab"><h3 id="v0" style="font-size:1.2rem;color:var(--navy)">1 · Bienvenida y el problema</h3><span class="min">0:00 – 3:00</span></div><div class="cus"></div></div><div class="dialogo"><div class="accion "><b>En pantalla</b>Portada de la aplicación en <code>localhost:5174</code>, proyectada.</div><div class="linea jer"><span class="quien">Jeremy</span><p class="dice">Buenas tardes y gracias por recibirnos. Somos Rachel Díaz, Branyan Espinoza y Jeremy Herrera, estudiantes de Ingeniería en Informática de INACAP Calama. Hoy les mostramos el prototipo de la plataforma que diseñamos para ENINTI y, sobre todo, queremos escuchar su opinión.</p></div><div class="linea jer"><span class="quien">Jeremy</span><p class="dice">Según lo que conversamos, hoy ENINTI lleva sus clientes, las mantenciones y los cobros en planillas y por mensajería, con cerca de cien instalaciones. Eso hace difícil saber quién está al día, cuándo toca la próxima visita y qué se hizo en cada planta.</p></div><div class="linea jer"><span class="quien">Jeremy</span><p class="dice">La plataforma junta todo eso en un solo lugar, con tres perfiles: el <strong>cliente</strong>, que ve su cuenta y pide mantenciones; el <strong>técnico</strong>, que ve su agenda y registra el trabajo desde el celular; y la <strong>administración</strong>, que controla clientes, visitas y cobros. Les vamos a mostrar el recorrido completo de una clienta nueva.</p></div><div class="accion "><b>En pantalla</b>Aclarar al inicio: «Todo lo que verán usa datos ficticios, y los pagos son simulados; no se mueve dinero real».</div></div></section><section class="escena" aria-labelledby="v1"><div class="inicio-escena"><div class="escena-cab"><h3 id="v1" style="font-size:1.2rem;color:var(--navy)">2 · Una clienta nueva pide su cuenta</h3><span class="min">3:00 – 5:00</span></div><div class="cus"><span class="cu">Visitante</span></div></div><div class="dialogo"><div class="accion "><b>En pantalla</b>Menú <strong>Planes y servicios</strong> (cotizador).</div><div class="linea jer"><span class="quien">Jeremy</span><p class="dice">Cualquier persona puede ver los planes y sus precios. Los precios los define ENINTI desde su panel, sin pedirnos cambios.</p></div><div class="accion "><b>En pantalla</b><strong>Solicitar cuenta</strong> → nombre <span class="dato">Valentina Rojas Muñoz</span>, RUT <span class="dato">123456785</span> (sin puntos), correo <span class="dato">valentina.rojas@ejemplo.cl</span>, teléfono <span class="dato">944444444</span> → Continuar → dirección <span class="dato">Av. Balmaceda 2050</span>, comuna Calama, potencia <span class="dato">3.3</span> → Continuar → <strong>Enviar solicitud</strong>.</div><div class="linea jer"><span class="quien">Jeremy</span><p class="dice">Valentina tiene una planta y quiere el plan de mantención. Llena sus datos y los de su planta en tres pasos. No crea la cuenta sola: la solicitud le llega a ENINTI para que la revise.</p></div><div class="gana"><b>Lo que gana ENINTI</b>Los datos del cliente y de su planta llegan completos y ordenados desde el primer contacto, sin tener que pedirlos por mensaje.</div></div></section><section class="escena" aria-labelledby="v2"><div class="inicio-escena"><div class="escena-cab"><h3 id="v2" style="font-size:1.2rem;color:var(--navy)">3 · La administración la da de alta</h3><span class="min">5:00 – 8:00</span></div><div class="cus"><span class="cu">Administración</span></div></div><div class="dialogo"><div class="accion "><b>En pantalla</b>Entrar con <span class="dato">admin@eninti.test</span> / <span class="dato">Admin.2026</span> → abrir la <strong>campana</strong>.</div><div class="linea bra"><span class="quien">Branyan</span><p class="dice">Ahora soy la administración de ENINTI. La campana me avisa que hay una solicitud de cuenta nueva.</p></div><div class="accion "><b>En pantalla</b><strong>Nuevas cuentas</strong> → Valentina → <strong>Crear cuenta</strong> → contraseña <span class="dato">Cliente.2026</span> → <strong>Crear cliente y cuenta</strong> → <strong>Registrar ahora su planta →</strong> fecha de instalación 10-06-2024, inversor <span class="dato">Huawei SUN2000-3KTL</span>, paneles <span class="dato">6 × JA Solar 550 W</span> → guardar → <strong>Suscripción mensual</strong>: cuota <span class="dato">15000</span>, día de cobro 1 → <strong>Crear suscripción</strong>.</div><div class="linea bra"><span class="quien">Branyan</span><p class="dice">Reviso la solicitud y le creo su cuenta. Luego registro la ficha técnica de su planta: inversor, paneles y fecha de instalación. Por último le activo la suscripción mensual: en el ejemplo, quince mil pesos con cobro el día uno.</p></div><div class="gana"><b>Lo que gana ENINTI</b>Cada planta queda con su ficha técnica en un solo lugar, y cada cliente con un contrato mensual claro: monto, día de cobro y fecha de inicio. El sistema impide, por diseño, que una planta tenga dos planes activos a la vez.</div></div></section><section class="escena" aria-labelledby="v3"><div class="inicio-escena"><div class="escena-cab"><h3 id="v3" style="font-size:1.2rem;color:var(--navy)">4 · La clienta usa su portal</h3><span class="min">8:00 – 13:00</span></div><div class="cus"><span class="cu">Cliente</span></div></div><div class="dialogo"><div class="accion "><b>En pantalla</b><strong>Salir</strong> → entrar con <span class="dato">valentina.rojas@ejemplo.cl</span> / <span class="dato">Cliente.2026</span>.</div><div class="linea jer"><span class="quien">Jeremy</span><p class="dice">Valentina ya tiene su cuenta. En «Mi cuenta» ve si está al día, cuántos meses ha pagado y su historial, sin tener que llamar a ENINTI para preguntarlo.</p></div><div class="accion "><b>En pantalla</b><strong>Inscribir medio de pago</strong> → mostrar las condiciones con el botón bloqueado → marcar «He leído y acepto» → <strong>Aceptar y continuar</strong> → Visa, últimos 4 <span class="dato">4242</span> → <strong>Inscribir tarjeta</strong>.</div><div class="linea jer"><span class="quien">Jeremy</span><p class="dice">Para pagar sin preocuparse, inscribe una tarjeta. Antes tiene que leer y aceptar las condiciones del servicio, y queda registro de cuándo las aceptó. La tarjeta se inscribe en la pasarela de pago: ENINTI nunca guarda el número completo, solo los últimos cuatro dígitos.</p></div><div class="gana"><b>Lo que gana ENINTI</b>Cobro automático cada mes, sin perseguir transferencias, y un respaldo de que el cliente aceptó las condiciones.</div><div class="accion "><b>En pantalla</b><strong>Mis plantas</strong> → <strong>Solicitar nueva planta</strong> → Calama, <span class="dato">Parcela 7, camino a Chiu Chiu</span>, potencia <span class="dato">5</span>, baterías No → Enviar. Luego <strong>Solicitudes</strong> → planta Av. Balmaceda 2050, motivo <span class="dato">El inversor muestra un error y la planta bajó su generación</span> → Enviar.</div><div class="linea jer"><span class="quien">Jeremy</span><p class="dice">En «Mis plantas» ve la ficha de su planta. Como instaló una segunda, pide que la registren. Y como su inversor marca un error, pide una mantención desde aquí mismo.</p></div><div class="gana"><b>Lo que gana ENINTI</b>Las solicitudes llegan por escrito y con la planta identificada, en vez de por mensajes sueltos.</div></div></section><section class="escena" aria-labelledby="v4"><div class="inicio-escena"><div class="escena-cab"><h3 id="v4" style="font-size:1.2rem;color:var(--navy)">5 · La administración programa la visita</h3><span class="min">13:00 – 16:00</span></div><div class="cus"><span class="cu">Administración</span></div></div><div class="dialogo"><div class="accion "><b>En pantalla</b><strong>Salir</strong> → entrar como administración → abrir la <strong>campana</strong> (3 avisos).</div><div class="linea bra"><span class="quien">Branyan</span><p class="dice">Vuelvo a la administración. La campana muestra las tres novedades de Valentina: su cuenta, su nueva planta y su pedido de mantención.</p></div><div class="accion "><b>En pantalla</b><strong>Nuevas plantas</strong> → Parcela 7 → <strong>Completar ficha y crear planta</strong> → inversor <span class="dato">Growatt MIN 5000TL-X</span>, paneles <span class="dato">10 × Longi 550 W</span>, fecha de instalación 15-10-2026 → <strong>Crear planta</strong>.</div><div class="linea bra"><span class="quien">Branyan</span><p class="dice">Completo la ficha de la nueva planta y queda registrada a nombre de Valentina.</p></div><div class="accion "><b>En pantalla</b><strong>Solicitudes</strong> (menú Mantención) → Valentina → <strong>Programar</strong> → fecha de hoy, Correctiva, <strong>Pedro Ramírez Castro</strong> → <strong>Programar</strong> → abrir <strong>Calendario</strong>.</div><div class="linea bra"><span class="quien">Branyan</span><p class="dice">Programo la visita para hoy y se la asigno al técnico Pedro. En el calendario las visitas se ordenan por comuna, para planificar las rutas.</p></div><div class="gana"><b>Lo que gana ENINTI</b>Una sola vista de todas las visitas, ordenadas por comuna y por técnico, en vez de coordinarlas por teléfono.</div></div></section><section class="escena" aria-labelledby="v5"><div class="inicio-escena"><div class="escena-cab"><h3 id="v5" style="font-size:1.2rem;color:var(--navy)">6 · El técnico atiende en terreno</h3><span class="min">16:00 – 20:00</span></div><div class="cus"><span class="cu">Técnico</span></div></div><div class="dialogo"><div class="accion "><b>En pantalla</b><strong>Salir</strong> → entrar con <span class="dato">pedro.ramirez@eninti.test</span> / <span class="dato">Trabajador.2026</span> → campana. Idealmente, mostrarlo en un celular.</div><div class="linea rac"><span class="quien">Rachel</span><p class="dice">Yo soy Pedro, el técnico. En el celular me llega el aviso «Te asignaron una visita». Mi agenda muestra solo mis visitas, con la dirección y un botón para abrir el mapa.</p></div><div class="linea rac"><span class="quien">Rachel</span><p class="dice">Si una planta tiene baterías, la tarjeta lo advierte antes de salir: es un dato de seguridad para el técnico.</p></div><div class="accion "><b>En pantalla</b>Tarjeta Av. Balmaceda 2050 → <strong>Ver detalle</strong> → <strong>Iniciar atención</strong> → actividades <span class="dato">Revisión del inversor, reinicio y reapriete de conexiones DC. Limpieza de módulos.</span> → adjuntar una foto → enviar al cliente.</div><div class="linea rac"><span class="quien">Rachel</span><p class="dice">Abro la orden y tengo la ficha técnica y el teléfono del cliente. Inicio la atención, anoto lo que hice y saco una foto del trabajo. Sin actividades o sin foto, no puedo cerrar la visita.</p></div><div class="gana"><b>Lo que gana ENINTI</b>Cada visita queda con lo que se hizo, la foto y la hora de cada paso. Sirve como respaldo ante el cliente y para saber qué se hizo en cada planta.</div></div></section><section class="escena" aria-labelledby="v6"><div class="inicio-escena"><div class="escena-cab"><h3 id="v6" style="font-size:1.2rem;color:var(--navy)">7 · La clienta confirma el trabajo</h3><span class="min">20:00 – 22:00</span></div><div class="cus"><span class="cu">Cliente</span></div></div><div class="dialogo"><div class="accion "><b>En pantalla</b><strong>Salir</strong> → entrar como Valentina → campana → <strong>Mantenciones</strong> → responder <strong>Sí</strong> y <strong>Sí</strong> → confirmar.</div><div class="linea jer"><span class="quien">Jeremy</span><p class="dice">Valentina recibe el aviso de que el técnico terminó. Ve lo que se hizo y la foto, y confirma que quedó conforme y que el problema se resolvió. Si dijera que sigue fallando, la visita vuelve al técnico.</p></div><div class="gana"><b>Lo que gana ENINTI</b>Una medida de satisfacción por cada visita y menos reclamos sin respaldo: el cierre lo confirma el propio cliente.</div></div></section><section class="escena" aria-labelledby="v7"><div class="inicio-escena"><div class="escena-cab"><h3 id="v7" style="font-size:1.2rem;color:var(--navy)">8 · El control del dinero</h3><span class="min">22:00 – 26:00</span></div><div class="cus"><span class="cu">Administración</span></div></div><div class="dialogo"><div class="accion "><b>En pantalla</b><strong>Salir</strong> → entrar como administración → <strong>Pagos del mes</strong> → <strong>Ejecutar ahora</strong>.</div><div class="linea bra"><span class="quien">Branyan</span><p class="dice">Todos los días la plataforma genera las cuotas del mes y las cobra en las tarjetas inscritas. Lo ejecuto ahora para mostrarlo: se cobró la cuota de Valentina en su tarjeta.</p></div><div class="accion "><b>En pantalla</b><strong>Impagos</strong>.</div><div class="linea bra"><span class="quien">Branyan</span><p class="dice">En «Impagos» aparecen los clientes con deuda, ordenados desde la más antigua, con botones para escribirles por WhatsApp o llamarlos. Carmen debe dos meses y su plan quedó cancelado por morosidad, según la regla que definimos: si la deuda pasa de un mes, el plan se cancela, pero la deuda sigue por cobrar.</p></div><div class="accion "><b>En pantalla</b>Carmen → <strong>Ver cuotas</strong> → <strong>Transferencia</strong> → N° de operación <span class="dato">OP-778899</span> → <strong>Registrar pago</strong>.</div><div class="linea bra"><span class="quien">Branyan</span><p class="dice">Si un cliente paga por transferencia o en efectivo, lo registramos a mano con el número de operación, y queda quién lo registró.</p></div><div class="accion "><b>En pantalla</b><strong>Pagos del mes</strong> → <strong>Descargar CSV</strong>.</div><div class="linea bra"><span class="quien">Branyan</span><p class="dice">En «Pagos del mes» están todos los pagos del período, y se descargan en un archivo que se abre en Excel, listo para el contador.</p></div><div class="gana"><b>Lo que gana ENINTI</b>Saber en todo momento quién está al día y quién debe, cobrar sin perseguir a nadie y entregarle al contador el listado del mes en un clic.</div></div></section><section class="escena" aria-labelledby="v8"><div class="inicio-escena"><div class="escena-cab"><h3 id="v8" style="font-size:1.2rem;color:var(--navy)">9 · Qué está listo y qué falta</h3><span class="min">26:00 – 30:00</span></div><div class="cus"></div></div><div class="dialogo"><div class="linea rac"><span class="quien">Rachel</span><p class="dice">Para cerrar la demostración, queremos ser claros sobre el estado del prototipo. <strong>Funciona hoy:</strong> los tres perfiles, el alta de clientes y plantas, la programación de visitas, el registro en terreno con fotos, la confirmación del cliente, los avisos en la plataforma, el control de deuda y el registro de pagos.</p></div><div class="linea rac"><span class="quien">Rachel</span><p class="dice"><strong>Falta para usarlo de verdad:</strong> conectar la pasarela de pago real, que hoy está en modo de prueba; configurar el envío de correos; cargar los clientes y plantas reales de ENINTI; publicarlo en un servidor definitivo, y capacitar a quienes lo van a usar.</p></div><div class="linea rac"><span class="quien">Rachel</span><p class="dice">Por eso su opinión hoy es muy importante: nos dice qué ajustar antes del cierre del proyecto.</p></div></div></section>
+
+<section class="escena" aria-labelledby="t-retro"><div class="escena-cab"><h3 id="t-retro" style="font-size:1.2rem;color:var(--navy)">10 · Retroalimentación del cliente</h3><span class="min">30:00 – 45:00</span></div><p>Los tres conducen esta parte. Una persona hace la pregunta, otra anota aquí y la tercera responde dudas. Las notas se guardan solo en este navegador; al terminar, usen <strong>Copiar notas</strong> y péguenlas en un documento.</p><div class="preguntas"><div class="pregunta-cliente"><label for="p1"><span class="cu nuevo" style="margin-right:.4rem">Proceso actual</span>¿Cómo registran hoy a un cliente nuevo y su planta? ¿Qué datos piden que no hayamos incluido?</label><textarea id="p1" data-pregunta="Proceso actual: ¿Cómo registran hoy a un cliente nuevo y su planta? ¿Qué datos piden que no hayamos incluido?" placeholder="Respuesta del cliente"></textarea></div><div class="pregunta-cliente"><label for="p2"><span class="cu nuevo" style="margin-right:.4rem">Plan y precios</span>¿El plan mensual (cuota, mantenciones preventivas al año, día de cobro) refleja lo que ofrecen? ¿Hay otros planes o servicios que deban aparecer?</label><textarea id="p2" data-pregunta="Plan y precios: ¿El plan mensual (cuota, mantenciones preventivas al año, día de cobro) refleja lo que ofrecen? ¿Hay otros planes o servicios que deban aparecer?" placeholder="Respuesta del cliente"></textarea></div><div class="pregunta-cliente"><label for="p3"><span class="cu nuevo" style="margin-right:.4rem">Formas de pago</span>¿Qué porcentaje de clientes pagaría con tarjeta? ¿Cuántos pagan por transferencia o en efectivo?</label><textarea id="p3" data-pregunta="Formas de pago: ¿Qué porcentaje de clientes pagaría con tarjeta? ¿Cuántos pagan por transferencia o en efectivo?" placeholder="Respuesta del cliente"></textarea></div><div class="pregunta-cliente"><label for="p4"><span class="cu nuevo" style="margin-right:.4rem">Regla de morosidad</span>¿Les parece bien cancelar el plan cuando la deuda supera un mes? ¿Preferirían otro plazo o un aviso previo?</label><textarea id="p4" data-pregunta="Regla de morosidad: ¿Les parece bien cancelar el plan cuando la deuda supera un mes? ¿Preferirían otro plazo o un aviso previo?" placeholder="Respuesta del cliente"></textarea></div><div class="pregunta-cliente"><label for="p5"><span class="cu nuevo" style="margin-right:.4rem">Técnicos</span>¿Cuántos técnicos tienen? ¿Usan celular en terreno? ¿Es razonable pedir una foto obligatoria al cerrar la visita?</label><textarea id="p5" data-pregunta="Técnicos: ¿Cuántos técnicos tienen? ¿Usan celular en terreno? ¿Es razonable pedir una foto obligatoria al cerrar la visita?" placeholder="Respuesta del cliente"></textarea></div><div class="pregunta-cliente"><label for="p6"><span class="cu nuevo" style="margin-right:.4rem">Programación</span>¿Cómo deciden hoy qué técnico va y cuándo? ¿Sirve agrupar las visitas por comuna?</label><textarea id="p6" data-pregunta="Programación: ¿Cómo deciden hoy qué técnico va y cuándo? ¿Sirve agrupar las visitas por comuna?" placeholder="Respuesta del cliente"></textarea></div><div class="pregunta-cliente"><label for="p7"><span class="cu nuevo" style="margin-right:.4rem">Avisos</span>¿Qué avisos les gustaría recibir por correo o WhatsApp, además de los de la plataforma?</label><textarea id="p7" data-pregunta="Avisos: ¿Qué avisos les gustaría recibir por correo o WhatsApp, además de los de la plataforma?" placeholder="Respuesta del cliente"></textarea></div><div class="pregunta-cliente"><label for="p8"><span class="cu nuevo" style="margin-right:.4rem">Informes</span>¿Qué información necesita el contador o la gerencia cada mes, además del listado de pagos?</label><textarea id="p8" data-pregunta="Informes: ¿Qué información necesita el contador o la gerencia cada mes, además del listado de pagos?" placeholder="Respuesta del cliente"></textarea></div><div class="pregunta-cliente"><label for="p9"><span class="cu nuevo" style="margin-right:.4rem">Lo más útil</span>¿Qué parte de lo que vieron les resolvería más problemas hoy?</label><textarea id="p9" data-pregunta="Lo más útil: ¿Qué parte de lo que vieron les resolvería más problemas hoy?" placeholder="Respuesta del cliente"></textarea></div><div class="pregunta-cliente"><label for="p10"><span class="cu nuevo" style="margin-right:.4rem">Lo que falta</span>¿Qué echaron de menos o cambiarían? ¿Qué debería estar sí o sí antes de empezar a usarlo?</label><textarea id="p10" data-pregunta="Lo que falta: ¿Qué echaron de menos o cambiarían? ¿Qué debería estar sí o sí antes de empezar a usarlo?" placeholder="Respuesta del cliente"></textarea></div></div><div class="botonera"><button type="button" class="principal" id="copiar">Copiar notas</button><button type="button" id="borrar">Borrar notas</button><span class="estado-notas" id="estado" role="status"></span></div></section>
+
+<section class="caja">
+  <h2>Preguntas que puede hacer el cliente</h2>
+  <dl class="respuestas">
+    <dt>¿Cuánto cuesta mantener la plataforma?</dt><dd>Usa servicios administrados en la nube; el informe del proyecto compara proveedores y costos de referencia frente a los ingresos esperados. Ofrecer el detalle por escrito después de la reunión.</dd><dt>¿Es seguro? ¿Quién ve los datos?</dt><dd>Cada perfil ve solo lo suyo: un cliente no puede ver datos de otro y un técnico solo ve sus visitas. Las contraseñas nunca se guardan en texto legible y los números de tarjeta nunca llegan a ENINTI.</dd><dt>¿Y si el cliente no tiene tarjeta o no usa internet?</dt><dd>Puede seguir pagando por transferencia o en efectivo: la administración registra el pago a mano. La administración también puede atender a clientes sin cuenta web.</dd><dt>¿Se pueden cargar nuestros clientes actuales?</dt><dd>Sí, es uno de los pasos pendientes: cargar los clientes y plantas reales desde sus planillas antes de usarla.</dd><dt>¿Funciona en el celular?</dt><dd>Sí. Está diseñada para pantallas de celular, sobre todo la del técnico en terreno.</dd><dt>¿Qué pasa si se corta internet en terreno?</dt><dd>La plataforma necesita conexión para guardar. Es un punto a mejorar si en sus zonas de trabajo la señal es débil: anotarlo como retroalimentación.</dd><dt>¿Cuándo estaría lista?</dt><dd>El cierre académico del proyecto es el 11 de diciembre. Para usarla en producción faltan los pasos de la sección 9; el plazo depende de su retroalimentación de hoy.</dd>
+  </dl>
+</section>
+
+<section class="caja">
+  <h2>Si algo falla durante la demostración</h2>
+  <ul>
+    <li><strong>Al iniciar sesión entra directo a otro panel:</strong> quedó una sesión abierta; pulsar Salir.</li>
+    <li><strong>La solicitud de cuenta dice que el RUT ya existe:</strong> la base no se limpió. Seguir con la clienta de prueba María González (<span class="dato">maria.gonzalez@ejemplo.cl</span> / <span class="dato">Cliente.2026</span>).</li>
+    <li><strong>En Impagos solo aparece Carmen:</strong> es lo esperado hoy. La cuota de Luis vence el día 5, así que todavía no está vencida.</li>
+    <li><strong>«Ejecutar ahora» muestra otros números:</strong> no importa; lo que hay que mostrar es que el pago de Valentina aparece en Pagos del mes.</li>
+    <li><strong>Algo no funciona:</strong> decirlo con naturalidad («es un prototipo, lo anotamos») y seguir con el bloque siguiente.</li>
+  </ul>
+</section>
+</div>
+
+<script>
+// Notas de la retroalimentación: se guardan solo en este navegador y se copian como texto
+(function () {
+  const campos = [...document.querySelectorAll('.pregunta-cliente textarea')];
+  const estado = document.getElementById('estado');
+  const clave = (c) => 'visita-eninti-' + c.id;
+  campos.forEach((c) => {
+    try { c.value = localStorage.getItem(clave(c)) ?? ''; } catch {}
+    c.addEventListener('input', () => { try { localStorage.setItem(clave(c), c.value); } catch {} });
+  });
+  const texto = () => 'Retroalimentación de ENINTI\n\n' + campos.map((c) => '• ' + c.dataset.pregunta + '\n  ' + (c.value.trim() || '(sin respuesta)')).join('\n\n');
+  document.getElementById('copiar').addEventListener('click', () => {
+    const t = texto();
+    const ok = () => { estado.textContent = 'Notas copiadas. Pégalas en un documento.'; };
+    const falla = () => { estado.textContent = 'No se pudo copiar automáticamente; selecciona y copia las respuestas a mano.'; };
+    try { navigator.clipboard.writeText(t).then(ok, falla); } catch { falla(); }
+  });
+  let confirmar = false;
+  document.getElementById('borrar').addEventListener('click', (e) => {
+    if (!confirmar) { confirmar = true; e.target.textContent = 'Pulsa otra vez para borrar'; setTimeout(() => { confirmar = false; e.target.textContent = 'Borrar notas'; }, 4000); return; }
+    campos.forEach((c) => { c.value = ''; try { localStorage.removeItem(clave(c)); } catch {} });
+    confirmar = false; e.target.textContent = 'Borrar notas'; estado.textContent = 'Notas borradas.';
+  });
+})();
+</script>
