@@ -1,6 +1,6 @@
 # Guía de defensa · ES4 Exposición oral (semana 18 · 18-12-2026)
 
-Proyecto ENINTI · Equipo: Branyan Espinoza Iriarte · Jeremy Herrera Cortés · Rachel Díaz Tapia
+Proyecto ENINTI · Equipo: Branyan Espinoza Iriarte · Jeremy Herrera Cortés · Rachel Díaz Tapia (expositores: Branyan y Jeremy)
 Docente: Juan José Godoy Ibacache · TIHI63 Proyecto de Integración
 
 Material entregado en esta carpeta:
@@ -25,16 +25,19 @@ Material entregado en esta carpeta:
 | Problema, relevancia, objetivos, metodología | 3–6 | Branyan | 4 min |
 | Arquitectura, infraestructura, datos | 7–9 | Jeremy | 3 min |
 | Sustentabilidad | 10 | Branyan | 1 min |
-| Estándares | 11 | Rachel | 1 min |
+| Estándares | 11 | Jeremy | 1 min |
 | Buenas prácticas y seguridad | 12–13 | Jeremy | 2 min |
-| Prototipo y demo en vivo | 14–16 | Rachel | 4 min |
+| Prototipo y demo en vivo | 14–16 | Branyan (Jeremy maneja el teléfono del técnico) | 4 min |
 | Resultados | 17 | Jeremy | 1,5 min |
 | Valor de negocio | 18 | Branyan | 1 min |
-| Innovación | 19 | Rachel | 1 min |
-| Documentación y plan de implementación | 20–21 | Branyan / Jeremy | 1,5 min |
-| Equipo y conclusiones | 22–23 | Jeremy + los tres | 1,5 min |
+| Innovación | 19 | Jeremy | 1 min |
+| Documentación final | 20 | Branyan | 0,75 min |
+| Plan de implementación y mantención | 21 | Jeremy | 0,75 min |
+| Equipo y conclusiones | 22–23 | Jeremy; conclusiones 1 y 3 Branyan, 2 Jeremy | 1,5 min |
 
-Regla: cada uno debe poder defender **todo** el proyecto (la rúbrica 3.1.4 evalúa respuestas a la audiencia de todos), aunque responda primero quien expuso ese tema.
+Reparto aproximado: Branyan ≈ 10,5 min · Jeremy ≈ 11,5 min.
+
+Regla: los dos deben poder defender **todo** el proyecto (la rúbrica 3.1.4 evalúa respuestas a la audiencia de todos), aunque responda primero quien expuso ese tema.
 
 ---
 
@@ -94,7 +97,7 @@ Recolectamos lo mínimo (nombre, RUT, contacto, dirección de la planta), cada p
 Scrum funcionó para descubrir requisitos con el Product Owner (Informe 1). Al pasar a construcción, la disponibilidad del cliente y los plazos académicos fijos hacían más realista un modelo por fases adaptativas: entregables cerrados por fase, conservando prácticas ágiles (backlog, revisión con el PO, Pull Requests, demos). Es una decisión justificada, no un abandono de la metodología.
 
 **¿Cómo se organizaron como equipo? ¿Qué conflictos tuvieron?**
-Roles por fortalezas: Branyan, integración y Scrum Master (jefe U1–U2); Jeremy, backend y base de datos (jefe U3); Rachel, frontend y UX. Cada cambio entra por rama + Pull Request revisado por otro integrante (19 PR integrados, 63 commits). El módulo Cliente lo desarrolló el Equipo 1 y se integró al mismo repositorio; la documentación Swagger (81 de 82 rutas) sirvió de contrato común. *(Ajustar con cómo se coordinaron realmente.)* *(Preparar un ejemplo real de conflicto y cómo se resolvió; la rúbrica 3.1.6.12 lo valora.)*
+Roles por fortalezas: Branyan, integración y Scrum Master (jefe U1–U2); Jeremy, backend y base de datos (jefe U3); Rachel Díaz participó en frontend y UX durante el desarrollo. La defensa la presentan Branyan y Jeremy. Cada cambio entra por rama + Pull Request revisado por otro integrante (19 PR integrados, 63 commits). El módulo Cliente lo desarrolló el Equipo 1 y se integró al mismo repositorio; la documentación Swagger (81 de 82 rutas) sirvió de contrato común. *(Ajustar con cómo se coordinaron realmente.)* *(Preparar un ejemplo real de conflicto y cómo se resolvió; la rúbrica 3.1.6.12 lo valora.)*
 
 ### Resultados y calidad
 
@@ -124,7 +127,7 @@ Infraestructura administrada (Render + Neon + Brevo) desde US$0 en demo y del or
 
 1. **Branyan**: el problema era de proceso, no solo de software; digitalizar la postventa convierte un costo en ingreso recurrente.
 2. **Jeremy**: las decisiones técnicas (monolito modular, reglas en la base, adaptador de pagos) priorizaron mantenibilidad para una pyme y se respaldaron con pruebas medibles.
-3. **Rachel**: diseñar primero para el técnico en el teléfono y para un cliente no técnico fue lo que hizo usable el producto.
+3. **Branyan**: diseñar primero para el técnico en el teléfono y para un cliente no técnico fue lo que hizo usable el producto.
 4. **Cierre (jefe de proyecto)**: el prototipo está listo para la marcha blanca; lo pendiente (UAT, Flow productivo) tiene responsable y fecha.
 
 ---
@@ -132,5 +135,6 @@ Infraestructura administrada (Render + Neon + Brevo) desde US$0 en demo y del or
 ## 5. Supuestos que el equipo debe confirmar
 
 - Jeremy Herrera figura como **jefe de proyecto de la Unidad 3** (rotación: Branyan lo fue en U1–U2). Si es otra persona, cambiar las diapositivas 1, 2 y 22 y este reparto.
+- La exposición la hacen solo Branyan y Jeremy; las partes que tenía Rachel (estándares, prototipo, innovación) se repartieron entre ambos. Rachel sigue figurando como integrante en la portada y en la diapositiva 22 porque participó en el desarrollo; si ya no pertenece al grupo, hay que quitarla de ahí y de las portadas de los manuales.
 - El reparto de diapositivas es una propuesta; ajústenlo a quien domine cada tema.
 - Las tipografías de la plantilla (Open Sans) deben estar instaladas en el computador de la presentación.
