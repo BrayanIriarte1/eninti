@@ -10,7 +10,7 @@
 | Lugar o modalidad | ☐ Presencial (ENINTI, Calama) ☐ Videollamada |
 | Product Owner | Gerente General de ENINTI |
 | Equipo 1 | Cristofer Álvarez · Fernando Castillo |
-| Equipo 2 | Branyan Espinoza · Jeremy Herrera · Rachel Díaz |
+| Equipo 2 | Branyan Espinoza · Jeremy Herrera |
 | Docente | Juan José Godoy Ibacache |
 
 ## Resultado por escenario

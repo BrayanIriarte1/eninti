@@ -113,7 +113,6 @@ th { font: 600 .74rem/1.2 var(--f-body); letter-spacing: .07em; text-transform: 
   <div class="elenco">
     <div class="persona jer"><strong>Jeremy</strong><span>Visitante y cliente (Valentina)</span></div>
     <div class="persona bra"><strong>Branyan</strong><span>Administrador de ENINTI</span></div>
-    <div class="persona rac"><strong>Rachel</strong><span>Técnica en terreno (cuenta de Pedro Ramírez)</span></div>
   </div>
 </header>
 
@@ -125,7 +124,7 @@ th { font: 600 .74rem/1.2 var(--f-body); letter-spacing: .07em; text-transform: 
 npm run db:init --prefix backend
 npm run dev</pre></li>
     <li>Tres ventanas listas: el navegador en <code>localhost:5174</code>, VS Code con el proyecto y pgAdmin (o <code>psql -U postgres eninti</code>) conectado a la base <code>eninti</code>.</li>
-    <li>Una foto cualquiera en el escritorio para la parte de Rachel.</li>
+    <li>Una foto cualquiera en el escritorio para la parte del técnico.</li>
     <li>Para cambiar de perfil siempre se pulsa <strong>Salir</strong> (abajo a la izquierda).</li>
     <li>En VS Code, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> con el número del caso de uso (por ejemplo <code>CU-09</code>) lleva a todo su código.</li>
   </ul>
@@ -133,7 +132,7 @@ npm run dev</pre></li>
     <thead><tr><th>Perfil</th><th>Correo</th><th>Contraseña</th></tr></thead>
     <tbody>
       <tr><td>Administrador (Branyan)</td><td><span class="dato">admin@eninti.test</span></td><td><span class="dato">Admin.2026</span></td></tr>
-      <tr><td>Técnico (Rachel)</td><td><span class="dato">pedro.ramirez@eninti.test</span></td><td><span class="dato">Trabajador.2026</span></td></tr>
+      <tr><td>Técnico (Branyan)</td><td><span class="dato">pedro.ramirez@eninti.test</span></td><td><span class="dato">Trabajador.2026</span></td></tr>
       <tr><td>Clienta nueva (Jeremy)</td><td><span class="dato">valentina.rojas@ejemplo.cl</span></td><td><span class="dato">Cliente.2026</span> (la crea Branyan en la escena 2)</td></tr>
     </tbody>
   </table></div>
@@ -145,8 +144,8 @@ npm run dev</pre></li>
   <div class="escena-cab"><h2 id="e0">Escena 0 · Presentación</h2><span class="min">0:00 – 1:30</span></div>
   <div class="dialogo">
     <div class="accion"><b>En pantalla</b>La portada de la aplicación en <code>localhost:5174</code>.</div>
-    <div class="linea jer"><span class="quien">Jeremy</span><p class="dice">Hola, somos Rachel Díaz, Branyan Espinoza y Jeremy Herrera. Les presentamos la plataforma web que construimos para ENINTI, una empresa de Calama que mantiene plantas solares fotovoltaicas. Hoy controlan las suscripciones y las visitas con planillas y mensajes; nuestra plataforma lo reúne todo en un solo lugar.</p></div>
-    <div class="linea bra"><span class="quien">Branyan</span><p class="dice">La aplicación tiene tres partes: el frontend en React, una API en Node con Express y una base de datos PostgreSQL. Cada uno de nosotros va a mostrar un perfil: yo el administrador, Rachel el técnico y Jeremy el cliente.</p></div>
+    <div class="linea jer"><span class="quien">Jeremy</span><p class="dice">Hola, somos Branyan Espinoza y Jeremy Herrera. Les presentamos la plataforma web que construimos para ENINTI, una empresa de Calama que mantiene plantas solares fotovoltaicas. Hoy controlan las suscripciones y las visitas con planillas y mensajes; nuestra plataforma lo reúne todo en un solo lugar.</p></div>
+    <div class="linea bra"><span class="quien">Branyan</span><p class="dice">La aplicación tiene tres partes: el frontend en React, una API en Node con Express y una base de datos PostgreSQL. Nos repartimos los perfiles: yo muestro el administrador y el técnico, y Jeremy el cliente.</p></div>
     <div class="accion"><b>En pantalla</b>Abrir <code>docs/diagramas/Diagramas_Casos_de_Uso_ENINTI.pdf</code>.</div>
     <div class="diagramas-dos"><figure class="diagrama"><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1440 1782" font-family="Calibri, Carlito, 'Segoe UI', Arial, sans-serif">
 <rect width="100%" height="100%" fill="#fff"/>
@@ -422,7 +421,7 @@ npm run dev</pre></li>
 </svg>
 <figcaption>Administrador</figcaption></figure>
 </div>
-    <div class="linea rac"><span class="quien">Rachel</span><p class="dice">Estos son nuestros diagramas de casos de uso. En rojo están los del informe y en azul los que agregamos al implementar, como la confirmación de la orden por el cliente o la campana de notificaciones. Cada caso de uso tiene un número, y ese mismo número aparece en los comentarios del código, así que pueden seguir cada uno desde la pantalla hasta la base de datos.</p></div>
+    <div class="linea bra"><span class="quien">Branyan</span><p class="dice">Estos son nuestros diagramas de casos de uso. En rojo están los del informe y en azul los que agregamos al implementar, como la confirmación de la orden por el cliente o la campana de notificaciones. Cada caso de uso tiene un número, y ese mismo número aparece en los comentarios del código, así que pueden seguir cada uno desde la pantalla hasta la base de datos.</p></div>
   </div>
 </section>
 
@@ -649,14 +648,14 @@ npm run dev</pre></li>
     <div class="linea bra"><span class="quien">Branyan</span><p class="dice">Ahora atiendo la solicitud de mantención, CU-17, y la programo para hoy asignándola a Pedro, CU-16. En el calendario aparece agrupada por comuna. Solo se puede asignar a un técnico activo, y eso no lo controla solo la API: también lo exige un trigger en la base de datos.</p></div>
     <div class="accion codigo"><b>Código</b><code>administrador/solicitudesCliente.service.js · aprobarPlanta()</code> · <code>mantenciones.service.js · crear()</code> y <code>validarTrabajadorActivo()</code> · trigger <code>fn_validar_trabajador_mantencion</code> en <code>database/schema/005_integridad_y_avisos.sql</code>.</div>
     <div class="accion bd"><b>Base de datos</b><code>SELECT direccion, estado FROM solicitud_planta;</code> · <code>SELECT u.email, n.titulo FROM notificacion n JOIN usuario u USING (id_usuario) ORDER BY n.fecha DESC;</code></div>
-    <div class="linea bra"><span class="quien">Branyan</span><p class="dice">En la base, la solicitud de planta quedó aprobada, y cada aviso de la campana es una fila en la tabla de notificaciones, con su destinatario. Rachel, Pedro ya tiene una visita.</p></div>
+    <div class="linea bra"><span class="quien">Branyan</span><p class="dice">En la base, la solicitud de planta quedó aprobada, y cada aviso de la campana es una fila en la tabla de notificaciones, con su destinatario. Pedro ya tiene una visita: ahora me pongo en su lugar.</p></div>
   </div>
 </section>
 
 <!-- ============================================================ ESCENA 5 -->
 <section class="escena" aria-labelledby="e5">
   <div class="inicio-escena">
-  <div class="escena-cab"><h2 id="e5">Escena 5 · Rachel, técnica: atiende la visita</h2><span class="min">12:30 – 15:30</span></div>
+  <div class="escena-cab"><h2 id="e5">Escena 5 · Branyan, técnico: atiende la visita</h2><span class="min">12:30 – 15:30</span></div>
   <div class="cus"><span class="cu nuevo">CU-37 Notificaciones</span><span class="cu">CU-10 Consultar agenda</span><span class="cu">CU-11 Gestionar orden</span><span class="cu">CU-12 Registrar actividades</span></div>
   <figure class="diagrama"><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1120 350" font-family="Calibri, Carlito, 'Segoe UI', Arial, sans-serif">
 <rect width="100%" height="100%" fill="#fff"/>
@@ -696,15 +695,15 @@ npm run dev</pre></li>
   </div>
   <div class="dialogo">
     <div class="accion"><b>En pantalla</b><strong>Salir</strong> → entrar con <span class="dato">pedro.ramirez@eninti.test</span> / <span class="dato">Trabajador.2026</span>. Abrir la <strong>campana</strong>. (Si pueden, mostrar esta parte en el celular).</div>
-    <div class="linea rac"><span class="quien">Rachel</span><p class="dice">Yo soy Pedro, el técnico. La campana me avisa: «Te asignaron una visita». En mi agenda, CU-10, veo solo mis visitas, ordenadas por fecha y con un botón para abrir el mapa. La pantalla está pensada para el celular, porque el técnico trabaja en terreno.</p></div>
+    <div class="linea bra"><span class="quien">Branyan</span><p class="dice">Ahora soy Pedro, el técnico. La campana me avisa: «Te asignaron una visita». En mi agenda, CU-10, veo solo mis visitas, ordenadas por fecha y con un botón para abrir el mapa. La pantalla está pensada para el celular, porque el técnico trabaja en terreno.</p></div>
     <div class="accion"><b>En pantalla</b>Tarjeta Av. Balmaceda 2050 → <strong>Ver detalle</strong> → <strong>Iniciar atención</strong>.</div>
-    <div class="linea rac"><span class="quien">Rachel</span><p class="dice">Abro la orden, CU-11. Tengo la ficha técnica de la planta, el teléfono del cliente y el motivo de la visita. Si la planta tuviera baterías, aquí saldría un aviso de seguridad. Inicio la atención y la orden pasa a «en curso».</p></div>
+    <div class="linea bra"><span class="quien">Branyan</span><p class="dice">Abro la orden, CU-11. Tengo la ficha técnica de la planta, el teléfono del cliente y el motivo de la visita. Si la planta tuviera baterías, aquí saldría un aviso de seguridad. Inicio la atención y la orden pasa a «en curso».</p></div>
     <div class="accion"><b>En pantalla</b>Actividades <span class="dato">Revisión del inversor, reinicio y reapriete de conexiones DC. Limpieza de módulos.</span> → adjuntar la foto → enviar al cliente.</div>
-    <div class="linea rac"><span class="quien">Rachel</span><p class="dice">Al terminar registro lo que hice y adjunto una foto, CU-12. Sin actividades o sin foto no me deja enviar. La orden no queda finalizada todavía: queda «esperando al cliente», porque es Valentina quien confirma si el problema se resolvió.</p></div>
+    <div class="linea bra"><span class="quien">Branyan</span><p class="dice">Al terminar registro lo que hice y adjunto una foto, CU-12. Sin actividades o sin foto no me deja enviar. La orden no queda finalizada todavía: queda «esperando al cliente», porque es Valentina quien confirma si el problema se resolvió.</p></div>
     <div class="accion codigo"><b>Código</b><code>trabajador/trabajador.routes.js</code> (<code>permitirRoles('trabajador')</code>) → <code>trabajador.service.js · agenda()</code> (filtra por el <code>id_trabajador</code> del token) y <code>cambiarEstado()</code> → <code>shared/utils/estadosOrden.js · TRANSICIONES</code>.</div>
-    <div class="linea rac"><span class="quien">Rachel</span><p class="dice">En el código, todas las rutas del técnico exigen ese rol. La agenda filtra por el técnico que inició sesión, así que no puedo ver órdenes de otro: si lo intento, la API responde 404. Y los estados siguen esta máquina de estados: de pendiente a en curso, luego a por confirmar y a finalizada. Un salto inválido responde 409.</p></div>
+    <div class="linea bra"><span class="quien">Branyan</span><p class="dice">En el código, todas las rutas del técnico exigen ese rol. La agenda filtra por el técnico que inició sesión, así que no puedo ver órdenes de otro: si lo intento, la API responde 404. Y los estados siguen esta máquina de estados: de pendiente a en curso, luego a por confirmar y a finalizada. Un salto inválido responde 409.</p></div>
     <div class="accion bd"><b>Base de datos</b><code>SELECT estado_anterior, estado_nuevo, comentario, fecha_cambio FROM mantencion_historial ORDER BY fecha_cambio DESC LIMIT 5;</code></div>
-    <div class="linea rac"><span class="quien">Rachel</span><p class="dice">Cada cambio de estado queda en el historial, con quién lo hizo y a qué hora. Jeremy, te toca confirmar.</p></div>
+    <div class="linea bra"><span class="quien">Branyan</span><p class="dice">Cada cambio de estado queda en el historial, con quién lo hizo y a qué hora. Jeremy, te toca confirmar.</p></div>
   </div>
 </section>
 
@@ -831,7 +830,7 @@ npm run dev</pre></li>
   <div class="dialogo">
     <div class="accion codigo"><b>Código</b>Mostrar en VS Code: <code>database/schema/</code> (001 a 010), <code>database/seeds/</code>, <code>backend/src/config/db.js</code> (<code>DATABASE_URL</code>) y la carpeta <code>backend/src/modules/</code>.</div>
     <div class="linea bra"><span class="quien">Branyan</span><p class="dice">Para que se entienda dónde está cada cosa: la base de datos se llama <em>eninti</em> y corre en PostgreSQL. Su estructura está en la carpeta <code>database/schema</code>, en archivos numerados del uno al diez; los datos de prueba, en <code>seeds</code>. La API se conecta con la dirección que está en la variable <code>DATABASE_URL</code>, en <code>config/db.js</code>. Hoy son 23 tablas.</p></div>
-    <div class="linea rac"><span class="quien">Rachel</span><p class="dice">El backend está ordenado por perfil: auth, cliente, trabajador, administrador, pagos y público. Cada módulo tiene rutas, controlador y servicio, y la seguridad se aplica en el backend: ocultar un botón no protege nada, cada ruta vuelve a revisar el rol y a quién pertenece cada dato.</p></div>
+    <div class="linea bra"><span class="quien">Branyan</span><p class="dice">El backend está ordenado por perfil: auth, cliente, trabajador, administrador, pagos y público. Cada módulo tiene rutas, controlador y servicio, y la seguridad se aplica en el backend: ocultar un botón no protege nada, cada ruta vuelve a revisar el rol y a quién pertenece cada dato.</p></div>
     <div class="accion"><b>En pantalla</b>Volver a los diagramas de casos de uso.</div>
     <div class="linea jer"><span class="quien">Jeremy</span><p class="dice">En resumen, implementamos los 22 casos de uso del informe y otros 15 que aparecieron al construir la plataforma. Vimos el recorrido completo de una clienta, desde que pide su cuenta hasta que paga su primera cuota, pasando por los tres perfiles.</p></div>
     <div class="linea todos"><span class="quien">Los tres</span><p class="dice">Gracias por su atención.</p></div>

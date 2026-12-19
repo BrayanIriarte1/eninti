@@ -192,7 +192,7 @@ ENINTI/
 | Equipo | Integrantes | Módulo |
 |---|---|---|
 | Equipo 1 | Cristofer Álvarez, Fernando Castillo | Cliente |
-| Equipo 2 | Branyan Espinoza, Jeremy Herrera, Rachel Díaz | Trabajador |
+| Equipo 2 | Branyan Espinoza, Jeremy Herrera | Trabajador |
 | Conjunto | Ambos equipos | Administrador, autenticación, pagos y base de datos |
 
 ## Publicar en Render + Neon
